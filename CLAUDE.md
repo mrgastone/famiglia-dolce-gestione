@@ -440,6 +440,54 @@ Stesso repo, **build multi-pagina** (`vite.config.js` → input `index.html` + `
   alter table public.movimenti add column if not exists ticket integer not null default 0
     check (ticket >= 0 and ticket <= 500);
   ```
+- **Suggerimenti del controllo AI** (dal 27/12/2026, `src/cassa/avvisi.js` +
+  `components/AvvisiAI.jsx`): dopo ogni controllo della cassa Claude scrive le anomalie come
+  **suggerimenti gentili** nella tabella `avvisi`, sempre come **bozze** (`attivo = false`).
+  Flavio le vede nel riquadro "Suggerimenti AI" della Cassa e le approva con **Invia** (o
+  "Invia tutti"); solo allora la destinataria (`per_email`) le vede come **pop-up** con la
+  scritta fissa «Messaggio automatico dal controllo AI». Ogni suggerimento compare **una volta
+  la mattina (prima delle 15) e una la sera**, poi non torna più; la lettura si registra in
+  `avvisi_letture` e Flavio vede data e ora ("Mattina ✓ 28/12 09:10"). "Ritira" lo rimette in
+  bozza. Il pop-up aspetta se è aperto un modulo. I testi stanno **solo nel database** (mai nel
+  repo, che è pubblico). Regole: tono gentile, prima ciò che va bene, nessuna accusa, un
+  consiglio pratico per ogni anomalia; niente su temi ancora da decidere con Flavio.
+  Scadenza facoltativa `scade_il`. SQL eseguito il 27/12/2026 (testato: Natasha vede solo i
+  suoi già inviati, non può crearli né modificarli; Lena non vede nulla):
+  ```sql
+  create table if not exists public.avvisi (
+    id bigint generated always as identity primary key,
+    creato_il timestamptz not null default now(),
+    per_email text not null,
+    testo text not null check (char_length(testo) between 1 and 800),
+    attivo boolean not null default false,
+    scade_il date
+  );
+  create table if not exists public.avvisi_letture (
+    avviso_id bigint not null references public.avvisi(id) on delete cascade,
+    email text not null,
+    momento text not null check (momento in ('mattina','sera')),
+    letto_il timestamptz not null default now(),
+    primary key (avviso_id, email, momento)
+  );
+  alter table public.avvisi enable row level security;
+  alter table public.avvisi_letture enable row level security;
+  grant select, insert, update, delete on public.avvisi to authenticated;
+  grant select, insert on public.avvisi_letture to authenticated;
+  create policy "avvisi_legge" on public.avvisi for select to authenticated
+    using (lower(auth.jwt() ->> 'email') = 'gastone@gmail.com'
+           or (attivo and lower(per_email) = lower(auth.jwt() ->> 'email')));
+  create policy "avvisi_gestisce" on public.avvisi for all to authenticated
+    using (lower(auth.jwt() ->> 'email') = 'gastone@gmail.com')
+    with check (lower(auth.jwt() ->> 'email') = 'gastone@gmail.com');
+  create policy "letture_legge" on public.avvisi_letture for select to authenticated
+    using (lower(auth.jwt() ->> 'email') in (lower(email), 'gastone@gmail.com'));
+  create policy "letture_inserisce" on public.avvisi_letture for insert to authenticated
+    with check (lower(email) = lower(auth.jwt() ->> 'email')
+      and exists (select 1 from public.avvisi a where a.id = avviso_id and a.attivo
+                  and lower(a.per_email) = lower(auth.jwt() ->> 'email')));
+  ```
+  Nuova bozza: `insert into public.avvisi (per_email, testo) values ('natasha@gmail.com', '…');`
+  È un pop-up **dentro la Cassa**: per una notifica ad app chiusa servirebbe il push (server).
 - Stessa grafica (Tailwind/`src/index.css`, font condivisi `src/fonts.js`). Icona app: portafoglio.
 
 ---

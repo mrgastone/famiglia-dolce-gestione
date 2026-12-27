@@ -42,6 +42,7 @@ import {
 } from './dati.js'
 import { useAuth } from './Auth.jsx'
 import GraficoCategorie from './components/GraficoCategorie.jsx'
+import { PopupAvvisi, PannelloAvvisi } from './components/AvvisiAI.jsx'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -797,6 +798,9 @@ export default function Cassa() {
           </button>
         ) : null}
 
+        {/* bozze dei suggerimenti AI da approvare + stato di lettura (solo Flavio) */}
+        {cloud && puoControllare ? <PannelloAvvisi email={user?.email} /> : null}
+
         <button
           onClick={() => setArchivioAperto(true)}
           className="w-full rounded-3xl bg-white shadow-card p-4 flex items-center justify-center gap-2 font-bold text-stone-600 active:scale-95 transition-transform"
@@ -839,6 +843,13 @@ export default function Cassa() {
           movimenti={movimenti}
           onChiudi={() => setControlloAperto(false)}
           onIngrandisci={(url) => setScontrinoAperto({ url, mio: false })}
+        />
+      ) : null}
+      {/* suggerimenti del controllo AI: pop-up una volta la mattina e una la sera */}
+      {cloud && user?.email && !puoGestire ? (
+        <PopupAvvisi
+          email={user.email}
+          occupato={modale !== null || archivioAperto || scontrinoAperto !== null}
         />
       ) : null}
       {scontrinoAperto ? (
