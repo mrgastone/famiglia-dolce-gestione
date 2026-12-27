@@ -14,6 +14,7 @@ import {
   AlertTriangle,
   Printer,
   CalendarDays,
+  Palmtree,
 } from 'lucide-react'
 import spesa from '../data/spesa.json'
 import EtichettaStagione from '../components/EtichettaStagione.jsx'
@@ -26,9 +27,12 @@ import {
   spesaAlimentari,
   spesaOnline,
   testoFrutta,
+  pausaDelGiro,
+  pausaDellaSettimana,
   MARGINE_PERCENTO,
 } from '../lib/spesaSettimanale.js'
 import { settimanaDelCiclo, SETTIMANE_UGUALI } from '../lib/settimana.js'
+import { giornoMese } from '../lib/pausa.js'
 
 const SETTIMANE = [1, 2, 3, 4]
 
@@ -192,6 +196,18 @@ function CardFrutta({ settimana }) {
         {GIRI_FRUTTA.map((giro) => {
           const info = infoFrutta(giro)
           const righe = spesaFrutta(settimana, giro)
+          const pausa = pausaDelGiro(settimana, giro)
+          if (pausa) {
+            return (
+              <div key={giro} className="rounded-2xl bg-azzurro-tenue px-4 py-3 flex items-start gap-2.5">
+                <Palmtree size={20} className="text-azzurro shrink-0 mt-0.5" />
+                <p className="leading-snug text-stone-600">
+                  <span className="font-bold text-stone-700">{info.nome}: niente da comprare.</span> Le colazioni di{' '}
+                  {info.copre} cadono nella {pausa.titolo.toLowerCase()} ({pausa.dove}).
+                </p>
+              </div>
+            )
+          }
           if (!righe.length) return null
           return (
             <div key={giro} className="rounded-2xl bg-crema/60 p-4">
@@ -377,6 +393,7 @@ export default function Spesa() {
   const [settimana, setSettimana] = useState(settimanaDelCiclo())
   const { giroUnico, raccomandazioniOnline } = spesa
   const { stagione } = menuAttivo()
+  const pausa = pausaDellaSettimana(settimana)
 
   return (
     <section className="space-y-5">
@@ -413,6 +430,17 @@ export default function Spesa() {
           <span className="font-semibold text-stone-500">+{MARGINE_PERCENTO}%</span>.
           Prodotti di stagione per {stagione.etichetta}.
         </p>
+        {pausa ? (
+          <div className="mt-2 rounded-2xl bg-azzurro-tenue px-4 py-3 flex items-start gap-2.5">
+            <Palmtree size={20} className="text-azzurro shrink-0 mt-0.5" />
+            <p className="leading-snug text-stone-600 text-sm">
+              <span className="font-bold text-stone-700">
+                {pausa.titolo}: {pausa.dove}, dal {giornoMese(pausa.dal)} al {giornoMese(pausa.fino)}.
+              </span>{' '}
+              Le liste di questa settimana contano solo i giorni in cui si fanno le colazioni.
+            </p>
+          </div>
+        ) : null}
         {SETTIMANE_UGUALI[settimana] ? (
           <p className="text-salvia-scuro text-sm font-semibold mt-1">
             ≡ La spesa della Settimana {settimana} è uguale a quella della Settimana{' '}

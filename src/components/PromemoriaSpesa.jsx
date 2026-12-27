@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { ShoppingBasket, X } from 'lucide-react'
 import spesa from '../data/spesa.json'
-import { chiaveGiorno } from '../lib/settimana.js'
-import { infoFrutta } from '../lib/spesaSettimanale.js'
+import { chiaveGiorno, settimanaDelCiclo } from '../lib/settimana.js'
+import { infoFrutta, pausaDelGiro } from '../lib/spesaSettimanale.js'
 
 // Promemoria in-app: nei giorni di spesa (martedì e venerdì) ricorda di comprare
 // frutta e verdura fresca. È un banner mostrato quando l'app è aperta: affidabile
@@ -14,6 +14,8 @@ export default function PromemoriaSpesa() {
   const giro = GIORNO_GIRO[chiaveGiorno()]
   const [chiuso, setChiuso] = useState(false)
   if (!giro || chiuso) return null
+  // Pausa vacanze: se tutte le colazioni di questo giro cadono in pausa, non c'è niente da comprare.
+  if (pausaDelGiro(settimanaDelCiclo(), giro)) return null
   const info = infoFrutta(giro)
 
   return (

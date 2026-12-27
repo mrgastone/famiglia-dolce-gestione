@@ -4,6 +4,8 @@ import EtichettaStagione from '../components/EtichettaStagione.jsx'
 import { settimanaDelCiclo, chiaveGiorno, dataBreve } from '../lib/settimana.js'
 import { menuAttivo } from '../lib/menuAttivo.js'
 import { dataLocale } from '../lib/sceltaMenu.js'
+import { Palmtree } from 'lucide-react'
+import { pausaIl, giornoDiRipresa, giornoMese } from '../lib/pausa.js'
 
 export default function Settimane() {
   const oggi = new Date()
@@ -12,6 +14,7 @@ export default function Settimane() {
   // Se il mese dopo è già pronto (src/data/prossimo/), si può vedere in anteprima.
   const anteprima = vista === 'prossimo' && menu.prossimo ? menu.prossimo : null
   const dalGiorno = menu.prossimo ? dataBreve(dataLocale(menu.prossimo.stagione.inizioCiclo)) : ''
+  const pausa = pausaIl(oggi)
 
   const schede = menu.prossimo
     ? [
@@ -26,6 +29,19 @@ export default function Settimane() {
         <h2 className="font-display text-xl font-bold text-stone-700">Le 4 settimane</h2>
         <EtichettaStagione testo={anteprima?.stagione.etichetta} />
       </div>
+
+      {pausa ? (
+        <p className="rounded-2xl bg-azzurro-tenue px-4 py-3 leading-snug text-stone-600 text-sm flex items-start gap-2.5">
+          <Palmtree size={20} className="text-azzurro shrink-0 mt-0.5" />
+          <span>
+            <span className="font-bold text-stone-700">
+              {pausa.titolo} fino al {giornoMese(pausa.fino)} ({pausa.dove}).
+            </span>{' '}
+            Si riparte{' '}
+            {giornoDiRipresa(pausa).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })}.
+          </span>
+        </p>
+      ) : null}
 
       {schede.length ? (
         <div className="flex flex-wrap gap-2">

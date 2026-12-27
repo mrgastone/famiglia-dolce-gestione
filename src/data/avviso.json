@@ -1,11 +1,26 @@
 {
-  "id": "aggiornamento-stagione-2026-12",
-  "attivo": true,
-  "dal": "2026-11-30",
-  "fino": "2026-12-02",
-  "titolo": "Colazioni di dicembre",
-  "testo": "Da lunedì 30 novembre colazioni e lista della spesa usano il menù di dicembre: arance, clementine, kiwi, mele, pere e spinaci. Novità: porridge all'arancia per Flavio. David compie 4 anni: le sue porzioni sono un po' più grandi.",
-  "invito": "Prima di cucinare e di andare a fare la spesa, controlla bene la colazione del giorno e la lista della spesa.",
-  "bottoneSpesa": "Vedi la lista della spesa",
-  "bottoneOk": "Ho capito"
+  "avvisi": [
+    {
+      "id": "pausa-vacanze-2026-12",
+      "attivo": true,
+      "dal": "2026-12-27",
+      "fino": "2026-12-30",
+      "titolo": "Pausa vacanze",
+      "testo": "Dal 28 dicembre all'8 gennaio la famiglia è a Dubai e Abu Dhabi: niente colazioni da preparare e niente frutta e verdura da comprare. Si riparte sabato 9 gennaio con le colazioni di gennaio.",
+      "invito": "La prima spesa da fare è venerdì 8 gennaio: frutta e verdura per sabato, domenica, lunedì e martedì. La lista sarà già pronta nell'app.",
+      "bottoneSpesa": "Vedi la lista della spesa",
+      "bottoneOk": "Ho capito"
+    },
+    {
+      "id": "colazioni-gennaio-2027",
+      "attivo": true,
+      "dal": "2027-01-08",
+      "fino": "2027-01-10",
+      "titolo": "Colazioni di gennaio",
+      "testo": "Da sabato 9 gennaio si riparte con il menù di gennaio: arance, clementine, kiwi, mele, pere e spinaci. Venerdì 8 gennaio si compra la frutta e la verdura per sabato, domenica, lunedì e martedì.",
+      "invito": "Prima di cucinare e di andare a fare la spesa, controlla bene la colazione del giorno e la lista della spesa.",
+      "bottoneSpesa": "Vedi la lista della spesa",
+      "bottoneOk": "Ho capito"
+    }
+  ]
 }

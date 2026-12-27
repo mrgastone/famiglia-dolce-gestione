@@ -5,6 +5,7 @@ import { porzioniProfilo } from './profilo.js'
 import { menuAttivo } from './menuAttivo.js'
 import { prossimoLunedi } from './sceltaMenu.js'
 import { settimanaDelCiclo } from './settimana.js'
+import { giorniAttivi, pausaTra, lunediDi } from './pausa.js'
 
 // Quante porzioni preparare per ogni profilo (David è condiviso con Lena → 2).
 // La spesa conta le quantità di quel profilo moltiplicate per queste porzioni.
@@ -63,8 +64,15 @@ function totali(fonti) {
   return somma
 }
 
+// Pause vacanze (src/data/pausa.json): nella settimana IN CORSO i giorni di pausa non si
+// contano (niente colazioni → niente spesa). Le altre settimane del ciclo restano intere.
+function inCorso(settimana, oggi) {
+  return settimana === settimanaDelCiclo(oggi)
+}
+
 function totaliPerGiorni(settimana, giorni, oggi = new Date()) {
-  return totali([{ colazioni: menuAttivo(oggi).colazioni, settimana, giorni }])
+  const daContare = inCorso(settimana, oggi) ? giorniAttivi(lunediDi(oggi), giorni) : giorni
+  return totali([{ colazioni: menuAttivo(oggi).colazioni, settimana, giorni: daContare }])
 }
 
 function aggiungi(somma, dati, giorni) {
@@ -165,21 +173,21 @@ function righeDa(somma, filtro) {
 }
 
 // Supermercato MPREIS (una volta a settimana): fornitore specialita_di_parma, su tutti i 7 giorni.
-export function spesaSupermercato(settimana) {
-  const somma = totaliPerGiorni(settimana, TUTTI_GIORNI)
+export function spesaSupermercato(settimana, oggi = new Date()) {
+  const somma = totaliPerGiorni(settimana, TUTTI_GIORNI, oggi)
   return righeDa(somma, (r) => r.fornitore === 'specialita_di_parma')
 }
 
 // Prodotti difficili da reperire → Amazon: fornitore online, su tutti i 7 giorni.
-export function spesaOnline(settimana) {
-  const somma = totaliPerGiorni(settimana, TUTTI_GIORNI)
+export function spesaOnline(settimana, oggi = new Date()) {
+  const somma = totaliPerGiorni(settimana, TUTTI_GIORNI, oggi)
   return righeDa(somma, (r) => r.fornitore === 'online')
 }
 
 // Alimentari sotto casa (a piedi): fornitore mezza_rosetta ESCLUSO il pane (regola fissa),
 // su tutti i 7 giorni → tipicamente il latte fresco.
-export function spesaAlimentari(settimana) {
-  const somma = totaliPerGiorni(settimana, TUTTI_GIORNI)
+export function spesaAlimentari(settimana, oggi = new Date()) {
+  const somma = totaliPerGiorni(settimana, TUTTI_GIORNI, oggi)
   return righeDa(somma, (r) => r.fornitore === 'mezza_rosetta' && !r.key.startsWith('pane'))
 }
 
@@ -187,11 +195,37 @@ export function spesaAlimentari(settimana) {
 export function spesaFrutta(settimana, giro, oggi = new Date()) {
   const info = INFO_FRUTTA[giro]
   if (!info) return []
-  const fonti = [{ colazioni: menuAttivo(oggi).colazioni, settimana, giorni: info.giorni }]
+  const corrente = inCorso(settimana, oggi)
+  const fonti = [{
+    colazioni: menuAttivo(oggi).colazioni,
+    settimana,
+    giorni: corrente ? giorniAttivi(lunediDi(oggi), info.giorni) : info.giorni,
+  }]
   if (info.giorniSettimanaDopo) {
-    fonti.push({ ...settimanaDopo(settimana, oggi), giorni: info.giorniSettimanaDopo })
+    fonti.push({
+      ...settimanaDopo(settimana, oggi),
+      giorni: corrente ? giorniAttivi(prossimoLunedi(oggi), info.giorniSettimanaDopo) : info.giorniSettimanaDopo,
+    })
   }
   return righeDa(totali(fonti), (r) => r.fornitore === 'montagnola')
+}
+
+// Pausa che svuota TUTTO un giro di frutta della settimana in corso (→ "niente da comprare").
+export function pausaDelGiro(settimana, giro, oggi = new Date()) {
+  const info = INFO_FRUTTA[giro]
+  if (!info || !inCorso(settimana, oggi)) return null
+  const lunedi = lunediDi(oggi)
+  const restano = giorniAttivi(lunedi, info.giorni).length +
+    (info.giorniSettimanaDopo ? giorniAttivi(prossimoLunedi(oggi), info.giorniSettimanaDopo).length : 0)
+  if (restano) return null
+  return pausaTra(lunedi, info.giorni) ?? pausaTra(prossimoLunedi(oggi), info.giorniSettimanaDopo ?? [])
+}
+
+// Pausa che tocca la spesa della settimana in corso (i suoi 7 giorni o il lunedì/martedì
+// comprati il venerdì): per il messaggio in cima alla Spesa.
+export function pausaDellaSettimana(settimana, oggi = new Date()) {
+  if (!inCorso(settimana, oggi)) return null
+  return pausaTra(lunediDi(oggi), TUTTI_GIORNI) ?? pausaTra(prossimoLunedi(oggi), ['lun', 'mar'])
 }
 
 // Testo pronto per WhatsApp con la lista frutta/verdura di un giro, da inviare a chi ci va.

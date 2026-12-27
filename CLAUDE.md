@@ -214,6 +214,12 @@ Regole:
 > sopra; Ricettasprint). Scartato: frullato kiwi-pera con soia (nessun riscontro esatto). **Arance
 > per David: come le clementine** (pelate a vivo, senza semi né pellicine, a pezzetti), solo come
 > frutta a lato.
+> Verificate il 27/12/2026 (gennaio 2027 Roma): stagionalità (calendario frutta e verdura ASL 2026:
+> arance, clementine, kiwi, limoni, mandarini, mele, pere, pompelmi; Dissapore; Gambero Rosso).
+> **Nessuna ricetta nuova**: gennaio usa solo ricette già verificate (porridge pere/mela/kiwi/arancia,
+> frullato kiwi-mela con soia, overnight oats, toast ricotta e pere, frittelle, toast burro di
+> arachidi e banana). Dal 27/12 le istruzioni scrivono frutti e semi in minuscolo a metà frase
+> («Servi con arance…», «mela grattugiata»): cambia solo il testo, non dosi né ingredienti.
 >
 > ### 📋 Regole FISSE colazioni (NON negoziabili, valgono anche per i mesi futuri)
 > 1. **Yogurt greco → SEMPRE 0% (senza grassi):** nelle ricette il nome è "Yogurt greco 0%" e in
@@ -281,11 +287,12 @@ Solo testo del "giro unico" e nomi dei fornitori. **Le quantità sono CALCOLATE*
   `online`); cambiano solo **nome, tipo, accesso, mappa** in `spesa.json` per adattarsi alla zona del
   mese. **Ogni prodotto** è instradato al negozio dal campo `fornitore` in `prodotti.json`.
 - **Città corrente: ROMA dal 07/09/2026** (prima Longostagno, ago 2026, archiviato). Menù in corso:
-  **Novembre 2026 · Roma fino a domenica 29/11** (ciclo dal lunedì 26/10; Sett.1 di nuovo dal 23/11).
-  **Dicembre 2026 · Roma già pronto in `src/data/prossimo/`, parte DA SOLO lunedì 30/11** (pubblicato
-  il 21/11): Sett.1 = 30/11–06/12, Sett.2 = 07–13/12, Sett.3 = 14–20/12, Sett.4 = 21–27/12, poi
-  Sett.1 dal 28/12 al 03/01. 🔔 **Prossima rigenerazione: ~21/12/2026** per **gennaio 2027** (ciclo
-  da lunedì 04/01/2027) — chiedere conferma della città, poi seguire «Passaggio automatico».
+  **Dicembre 2026 · Roma fino a domenica 03/01** (ciclo dal lunedì 30/11; Sett.1 di nuovo dal 28/12).
+  **Gennaio 2027 · Roma già pronto in `src/data/prossimo/`, parte DA SOLO lunedì 04/01** (pubblicato
+  il 27/12, città confermata dall'utente: Roma tutto gennaio): Sett.1 = 04–10/01, Sett.2 = 11–17/01,
+  Sett.3 = 18–24/01, Sett.4 = 25–31/01. **Pausa vacanze 28/12/2026–08/01/2027** (Dubai e Abu Dhabi,
+  vedi «Pausa vacanze»): si riparte sabato 09/01. 🔔 **Prossima rigenerazione: ~21/01/2027** per
+  **febbraio 2027** (ciclo da lunedì 01/02/2027) — chiedere la città, poi «Passaggio automatico».
   ⚠️ **Incidente ottobre 2026:** il menù di ottobre fu generato il 05/10 ma la sessione si interruppe
   prima di commit e push → per tutto ottobre l'app mostrò ancora settembre (frutta estiva). Ottobre non
   è mai andato online e non è archiviato (in archivio `2026-09` è ciò che si è visto in set–ott).
@@ -338,6 +345,28 @@ date e testi; per spegnerlo `"attivo": false`. Uso tipico: dopo ogni rigenerazio
 giorni di avviso «controllate colazioni e spesa». Primo uso: 01–03/11/2026 (menù di novembre);
 secondo: 30/11–02/12/2026 (menù di dicembre, preparato in anticipo: le date coincidono con
 l'`inizioCiclo` del mese dopo, così l'avviso compare il giorno stesso del passaggio automatico).
+**Dal 27/12/2026 `avviso.json` può contenere più avvisi** (`{ "avvisi": [ … ] }`, resta valido anche
+il vecchio formato a oggetto singolo): si mostra il **primo attivo oggi**, ognuno col suo `id`. Così si
+preparano insieme, per esempio, l'avviso di partenza per le vacanze (27–30/12/2026) e quello del
+rientro col menù nuovo (08–10/01/2027).
+
+## 🌴 Pausa vacanze (`src/data/pausa.json`) — dal 27/12/2026
+
+Per i periodi in cui la famiglia è via e non si fanno colazioni. `pausa.json` → `{ "pause": [ { id,
+attivo, dal, fino, titolo, dove, testo } ] }`, date locali **estremi inclusi**. Logica pura in
+`src/lib/calendarioPausa.js` (testata in `scripts/test-passaggio-mese.mjs`), lettura dati in
+`src/lib/pausa.js`. Nei giorni di pausa:
+- **Oggi**: al posto delle colazioni la card «Pausa vacanze» (dove, dal–al, giorno di ripresa col
+  menù di quel giorno) e, a comparsa, le colazioni del giorno di ripresa.
+- **Spesa**: nella **settimana in corso** i giorni di pausa non entrano in nessuna lista (supermercato,
+  alimentari, Amazon, giri di frutta, stampa). Un giro di frutta tutto in pausa mostra «niente da
+  comprare». Le altre settimane del ciclo restano intere. Il giro del venerdì guarda anche lunedì e
+  martedì della settimana dopo: il **venerdì 08/01/2027** (ultimo giorno di pausa) compra per sab 9 –
+  mar 12 e il promemoria compare lo stesso.
+- **Promemoria** martedì/venerdì nascosto se tutto il giro cade in pausa; striscia «in pausa» in
+  Settimane.
+Prima pausa: **28/12/2026–08/01/2027, Dubai e Abu Dhabi** (decisa dall'utente il 27/12/2026). Per una
+nuova pausa basta aggiungere una voce: il menù del mese non si tocca (il ciclo continua a scorrere).
 
 ## 🎬 Video
 
@@ -403,14 +432,16 @@ senza dover pubblicare nulla quel giorno (l'app è già nel bundle e nella cache
 - **Test:** `node scripts/test-passaggio-mese.mjs` (cambio di mese, mezzanotte, settimane fino al
   03/01, giro del venerdì, età di David). Per provarlo nel browser: spostare temporaneamente
   `prossimo/stagione.json` → `inizioCiclo` al lunedì di questa settimana, poi **rimetterlo**.
-- **Al giro dopo (~21/12/2026, gennaio):**
-  1. `node scripts/promuovi-prossimo.mjs` — archivia il mese in corso (novembre) in `archivio.json`,
-     il mese dopo (dicembre) diventa in corso, `prossimo/` torna `{}`. Rifiuta se il mese dopo non è
+- **Al giro dopo (~21/01/2027, febbraio):**
+  1. `node scripts/promuovi-prossimo.mjs` — archivia il mese in corso (dicembre) in `archivio.json`,
+     il mese dopo (gennaio) diventa in corso, `prossimo/` torna `{}`. Rifiuta se il mese dopo non è
      ancora partito (provarlo su una copia: `--dati <cartella> --forza`).
-  2. Nel generatore: `LIVE = 'roma-dicembre'`, nuova voce `MENU` per gennaio, `PROSSIMO = 'roma-gennaio'`.
+  2. Nel generatore: `LIVE = 'roma-gennaio'`, nuova voce `MENU` per febbraio, `PROSSIMO = 'roma-febbraio'`.
   3. Scrivere a mano `prossimo/stagione.json` (etichetta, mese, città, `inizioCiclo` = lunedì,
-     frutta/verdura di stagione) e un nuovo `avviso.json` con `dal` = quell'`inizioCiclo`.
-  4. `python scripts/genera-colazioni.py` (0 errori), build, commit, push, verifica online.
+     frutta/verdura di stagione) e un nuovo avviso in `avviso.json` con `dal` = quell'`inizioCiclo`.
+  4. Aggiornare le date attese in `scripts/test-passaggio-mese.mjs` (gennaio → febbraio) e lanciarlo.
+  5. `python scripts/genera-colazioni.py` (0 errori), build, commit, push, verifica online.
+  (Fatto il 27/12/2026 per gennaio: novembre archiviato, dicembre in corso, gennaio in `prossimo/`.)
 
 ### Archivio (`src/data/archivio.json`) — storico ultimi 6 mesi
 - Contiene SOLO i **mesi passati**, voci più recenti per prime:

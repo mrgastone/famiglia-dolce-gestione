@@ -52,7 +52,7 @@
               "Versa i fiocchi d'avena nel pentolino con l'acqua indicata.",
               "Grattugia la mela e uniscila all'avena, così cuoce insieme.",
               "Cuoci a fuoco basso 4–5 minuti mescolando, fino a una crema.",
-              "Fuori dal fuoco completa con Mandorle."
+              "Fuori dal fuoco completa con mandorle."
             ]
           }
         ],
@@ -71,12 +71,12 @@
               },
               {
                 "nome": "Latte intero",
-                "ml": 140,
+                "ml": 150,
                 "prodotto": "latte_intero"
               },
               {
                 "nome": "Mele",
-                "g": 60,
+                "g": 70,
                 "prodotto": "mele"
               },
               {
@@ -143,17 +143,17 @@
             "ingredienti": [
               {
                 "nome": "Pane integrale",
-                "g": 40,
+                "g": 45,
                 "prodotto": "pane_integrale"
               },
               {
                 "nome": "Ricotta",
-                "g": 40,
+                "g": 45,
                 "prodotto": "ricotta"
               },
               {
                 "nome": "Avocado",
-                "g": 45,
+                "g": 50,
                 "prodotto": "avocado"
               }
             ],
@@ -211,17 +211,17 @@
             "ingredienti": [
               {
                 "nome": "Yogurt intero",
-                "g": 130,
+                "g": 140,
                 "prodotto": "yogurt_intero"
               },
               {
                 "nome": "Fiocchi d'avena (ammollati)",
-                "g": 25,
+                "g": 30,
                 "prodotto": "avena"
               },
               {
                 "nome": "Pere",
-                "g": 60,
+                "g": 70,
                 "prodotto": "pere"
               },
               {
@@ -233,7 +233,7 @@
             "istruzioni": [
               "La sera prima: in un barattolo mescola i fiocchi d'avena con lo yogurt intero.",
               "Chiudi e lascia in frigorifero tutta la notte (almeno 8 ore).",
-              "Al mattino mescola e completa con Pere a pezzetti piccoli e il burro di arachidi."
+              "Al mattino mescola e completa con pere a pezzetti piccoli e il burro di arachidi."
             ]
           }
         ],
@@ -243,10 +243,10 @@
     },
     "gio": {
       "flavio": {
-        "titolo": "Porridge d'avena con kiwi",
+        "titolo": "Porridge all'arancia",
         "preparazioni": [
           {
-            "etichetta": "il porridge d'avena",
+            "etichetta": "il porridge all'arancia",
             "ingredienti": [
               {
                 "nome": "Fiocchi d'avena",
@@ -254,13 +254,18 @@
                 "prodotto": "avena"
               },
               {
-                "nome": "Acqua (per cuocere l'avena)",
-                "ml": 120
+                "nome": "Bevanda di soia non zuccherata",
+                "ml": 100,
+                "prodotto": "soia"
               },
               {
-                "nome": "Kiwi",
-                "g": 100,
-                "prodotto": "kiwi"
+                "nome": "Acqua (per cuocere l'avena)",
+                "ml": 100
+              },
+              {
+                "nome": "Arancia non trattata (scorza, succo e spicchi)",
+                "g": 200,
+                "prodotto": "arance"
               },
               {
                 "nome": "Semi di lino macinati",
@@ -269,13 +274,15 @@
               }
             ],
             "istruzioni": [
-              "Versa i fiocchi d'avena nel pentolino con l'acqua indicata.",
+              "Lava bene l'arancia (non trattata) e grattugia la scorza, solo la parte arancione.",
+              "Nel pentolino metti i fiocchi d'avena con la bevanda di soia, l'acqua e metà della scorza.",
               "Cuoci a fuoco basso 4–5 minuti mescolando, fino a una crema.",
-              "Fuori dal fuoco completa con Kiwi a pezzetti e Semi di lino macinati."
+              "A fuoco spento unisci il succo di mezza arancia (circa 50 ml) e mescola.",
+              "Pela a vivo l'altra metà, tagliala a spicchi e mettila sopra con la scorza rimasta e i semi di lino."
             ]
           }
         ],
-        "bevanda": "Soia non zuccherata (1 bicchiere)"
+        "bevanda": "Acqua naturale (1 bicchiere) · tè verde (1 tazza)"
       },
       "david": {
         "titolo": "Frullato di yogurt e avena + toast di ricotta",
@@ -290,12 +297,12 @@
               },
               {
                 "nome": "Fiocchi d'avena (ammollati)",
-                "g": 20,
+                "g": 25,
                 "prodotto": "avena"
               },
               {
                 "nome": "Kiwi",
-                "g": 80,
+                "g": 90,
                 "prodotto": "kiwi"
               },
               {
@@ -315,7 +322,7 @@
             "ingredienti": [
               {
                 "nome": "Pane integrale",
-                "g": 30,
+                "g": 35,
                 "prodotto": "pane_integrale"
               },
               {
@@ -325,14 +332,14 @@
               },
               {
                 "nome": "Pere",
-                "g": 40,
+                "g": 50,
                 "prodotto": "pere"
               }
             ],
             "istruzioni": [
               "Tosta leggermente il pane integrale.",
               "Spalma la ricotta sul pane.",
-              "Completa con Pere a pezzetti piccoli."
+              "Completa con pere a pezzetti piccoli."
             ]
           }
         ],
@@ -391,12 +398,12 @@
               },
               {
                 "nome": "Spinaci",
-                "g": 30,
+                "g": 35,
                 "prodotto": "spinaci"
               },
               {
                 "nome": "Pane integrale",
-                "g": 35,
+                "g": 45,
                 "prodotto": "pane_integrale"
               },
               {
@@ -419,7 +426,7 @@
     },
     "sab": {
       "flavio": {
-        "titolo": "Albumi strapazzati con pere e noci",
+        "titolo": "Albumi strapazzati con clementine e noci",
         "preparazioni": [
           {
             "etichetta": "gli albumi strapazzati",
@@ -443,12 +450,12 @@
             ]
           },
           {
-            "etichetta": "il piatto di pere e noci",
+            "etichetta": "il piatto di clementine e noci",
             "ingredienti": [
               {
-                "nome": "Pere",
+                "nome": "Clementine",
                 "g": 80,
-                "prodotto": "pere"
+                "prodotto": "clementine"
               },
               {
                 "nome": "Noci",
@@ -457,7 +464,7 @@
               }
             ],
             "istruzioni": [
-              "Disponi Pere a fettine sottili in una ciotola.",
+              "Disponi clementine a spicchi in una ciotola.",
               "Completa con le noci tritate grossolanamente."
             ]
           }
@@ -473,7 +480,7 @@
             "ingredienti": [
               {
                 "nome": "Fiocchi d'avena",
-                "g": 35,
+                "g": 40,
                 "prodotto": "avena"
               },
               {
@@ -483,17 +490,17 @@
               },
               {
                 "nome": "Banana",
-                "g": 60,
+                "g": 70,
                 "prodotto": "banana"
               },
               {
-                "nome": "Cachi",
-                "g": 50,
-                "prodotto": "cachi"
+                "nome": "Clementine",
+                "g": 60,
+                "prodotto": "clementine"
               },
               {
                 "nome": "Latte intero (per l'impasto)",
-                "ml": 30,
+                "ml": 35,
                 "prodotto": "latte_intero"
               },
               {
@@ -506,12 +513,12 @@
               "Schiaccia la banana con una forchetta in una ciotola.",
               "Unisci l'uovo, i fiocchi d'avena e il latte; mescola fino a un impasto morbido.",
               "Scalda un filo d'olio in padella antiaderente e cuoci piccole frittelle, 1–2 minuti per lato.",
-              "Servi con Cachi ben maturo, a cucchiaio."
+              "Servi con clementine pelate a vivo (senza semi né pellicine) e tagliate a pezzetti piccoli."
             ]
           }
         ],
         "bevanda": "Latte intero (1 bicchiere)",
-        "sicurezza": "Cachi ben maturo, a cucchiaio o a pezzetti piccoli."
+        "sicurezza": "Clementine pelate a vivo, senza semi né pellicine, a pezzetti piccoli (mai spicchi interi)."
       }
     },
     "dom": {
@@ -584,7 +591,7 @@
             "ingredienti": [
               {
                 "nome": "Pane integrale",
-                "g": 40,
+                "g": 45,
                 "prodotto": "pane_integrale"
               },
               {
@@ -594,12 +601,12 @@
               },
               {
                 "nome": "Banana",
-                "g": 60,
+                "g": 70,
                 "prodotto": "banana"
               },
               {
                 "nome": "Kiwi",
-                "g": 50,
+                "g": 60,
                 "prodotto": "kiwi"
               }
             ],
@@ -607,7 +614,7 @@
               "Tosta leggermente le fette di pane integrale (tostapane, padella o forno).",
               "Spalma il burro di arachidi 100% sul pane in uno strato sottile.",
               "Taglia la banana a rondelle e disponile sopra il burro di arachidi.",
-              "Servi con Kiwi a pezzetti piccoli a lato.",
+              "Servi con kiwi a pezzetti piccoli a lato.",
               "Per David: burro di arachidi spalmato sottile, mai a cucchiaiate; banana a fettine sottili."
             ]
           }
@@ -670,7 +677,7 @@
               "Versa i fiocchi d'avena nel pentolino con l'acqua indicata.",
               "Grattugia la mela e uniscila all'avena, così cuoce insieme.",
               "Cuoci a fuoco basso 4–5 minuti mescolando, fino a una crema.",
-              "Fuori dal fuoco completa con Mandorle."
+              "Fuori dal fuoco completa con mandorle."
             ]
           }
         ],
@@ -689,12 +696,12 @@
               },
               {
                 "nome": "Latte intero",
-                "ml": 140,
+                "ml": 150,
                 "prodotto": "latte_intero"
               },
               {
                 "nome": "Mele",
-                "g": 60,
+                "g": 70,
                 "prodotto": "mele"
               },
               {
@@ -761,17 +768,17 @@
             "ingredienti": [
               {
                 "nome": "Pane integrale",
-                "g": 40,
+                "g": 45,
                 "prodotto": "pane_integrale"
               },
               {
                 "nome": "Ricotta",
-                "g": 40,
+                "g": 45,
                 "prodotto": "ricotta"
               },
               {
                 "nome": "Avocado",
-                "g": 45,
+                "g": 50,
                 "prodotto": "avocado"
               }
             ],
@@ -829,17 +836,17 @@
             "ingredienti": [
               {
                 "nome": "Yogurt intero",
-                "g": 130,
+                "g": 140,
                 "prodotto": "yogurt_intero"
               },
               {
                 "nome": "Fiocchi d'avena (ammollati)",
-                "g": 25,
+                "g": 30,
                 "prodotto": "avena"
               },
               {
                 "nome": "Pere",
-                "g": 60,
+                "g": 70,
                 "prodotto": "pere"
               },
               {
@@ -851,7 +858,7 @@
             "istruzioni": [
               "La sera prima: in un barattolo mescola i fiocchi d'avena con lo yogurt intero.",
               "Chiudi e lascia in frigorifero tutta la notte (almeno 8 ore).",
-              "Al mattino mescola e completa con Pere a pezzetti piccoli e il burro di arachidi."
+              "Al mattino mescola e completa con pere a pezzetti piccoli e il burro di arachidi."
             ]
           }
         ],
@@ -861,10 +868,10 @@
     },
     "gio": {
       "flavio": {
-        "titolo": "Porridge d'avena con kiwi",
+        "titolo": "Porridge all'arancia",
         "preparazioni": [
           {
-            "etichetta": "il porridge d'avena",
+            "etichetta": "il porridge all'arancia",
             "ingredienti": [
               {
                 "nome": "Fiocchi d'avena",
@@ -872,13 +879,18 @@
                 "prodotto": "avena"
               },
               {
-                "nome": "Acqua (per cuocere l'avena)",
-                "ml": 120
+                "nome": "Bevanda di soia non zuccherata",
+                "ml": 100,
+                "prodotto": "soia"
               },
               {
-                "nome": "Kiwi",
-                "g": 100,
-                "prodotto": "kiwi"
+                "nome": "Acqua (per cuocere l'avena)",
+                "ml": 100
+              },
+              {
+                "nome": "Arancia non trattata (scorza, succo e spicchi)",
+                "g": 200,
+                "prodotto": "arance"
               },
               {
                 "nome": "Semi di lino macinati",
@@ -887,13 +899,15 @@
               }
             ],
             "istruzioni": [
-              "Versa i fiocchi d'avena nel pentolino con l'acqua indicata.",
+              "Lava bene l'arancia (non trattata) e grattugia la scorza, solo la parte arancione.",
+              "Nel pentolino metti i fiocchi d'avena con la bevanda di soia, l'acqua e metà della scorza.",
               "Cuoci a fuoco basso 4–5 minuti mescolando, fino a una crema.",
-              "Fuori dal fuoco completa con Kiwi a pezzetti e Semi di lino macinati."
+              "A fuoco spento unisci il succo di mezza arancia (circa 50 ml) e mescola.",
+              "Pela a vivo l'altra metà, tagliala a spicchi e mettila sopra con la scorza rimasta e i semi di lino."
             ]
           }
         ],
-        "bevanda": "Soia non zuccherata (1 bicchiere)"
+        "bevanda": "Acqua naturale (1 bicchiere) · tè verde (1 tazza)"
       },
       "david": {
         "titolo": "Frullato di yogurt e avena + toast di ricotta",
@@ -908,12 +922,12 @@
               },
               {
                 "nome": "Fiocchi d'avena (ammollati)",
-                "g": 20,
+                "g": 25,
                 "prodotto": "avena"
               },
               {
                 "nome": "Kiwi",
-                "g": 80,
+                "g": 90,
                 "prodotto": "kiwi"
               },
               {
@@ -933,7 +947,7 @@
             "ingredienti": [
               {
                 "nome": "Pane integrale",
-                "g": 30,
+                "g": 35,
                 "prodotto": "pane_integrale"
               },
               {
@@ -943,14 +957,14 @@
               },
               {
                 "nome": "Pere",
-                "g": 40,
+                "g": 50,
                 "prodotto": "pere"
               }
             ],
             "istruzioni": [
               "Tosta leggermente il pane integrale.",
               "Spalma la ricotta sul pane.",
-              "Completa con Pere a pezzetti piccoli."
+              "Completa con pere a pezzetti piccoli."
             ]
           }
         ],
@@ -1009,12 +1023,12 @@
               },
               {
                 "nome": "Spinaci",
-                "g": 30,
+                "g": 35,
                 "prodotto": "spinaci"
               },
               {
                 "nome": "Pane integrale",
-                "g": 35,
+                "g": 45,
                 "prodotto": "pane_integrale"
               },
               {
@@ -1037,7 +1051,7 @@
     },
     "sab": {
       "flavio": {
-        "titolo": "Albumi strapazzati con pere e noci",
+        "titolo": "Albumi strapazzati con clementine e noci",
         "preparazioni": [
           {
             "etichetta": "gli albumi strapazzati",
@@ -1061,12 +1075,12 @@
             ]
           },
           {
-            "etichetta": "il piatto di pere e noci",
+            "etichetta": "il piatto di clementine e noci",
             "ingredienti": [
               {
-                "nome": "Pere",
+                "nome": "Clementine",
                 "g": 80,
-                "prodotto": "pere"
+                "prodotto": "clementine"
               },
               {
                 "nome": "Noci",
@@ -1075,7 +1089,7 @@
               }
             ],
             "istruzioni": [
-              "Disponi Pere a fettine sottili in una ciotola.",
+              "Disponi clementine a spicchi in una ciotola.",
               "Completa con le noci tritate grossolanamente."
             ]
           }
@@ -1091,7 +1105,7 @@
             "ingredienti": [
               {
                 "nome": "Fiocchi d'avena",
-                "g": 35,
+                "g": 40,
                 "prodotto": "avena"
               },
               {
@@ -1101,17 +1115,17 @@
               },
               {
                 "nome": "Banana",
-                "g": 60,
+                "g": 70,
                 "prodotto": "banana"
               },
               {
-                "nome": "Cachi",
-                "g": 50,
-                "prodotto": "cachi"
+                "nome": "Clementine",
+                "g": 60,
+                "prodotto": "clementine"
               },
               {
                 "nome": "Latte intero (per l'impasto)",
-                "ml": 30,
+                "ml": 35,
                 "prodotto": "latte_intero"
               },
               {
@@ -1124,12 +1138,12 @@
               "Schiaccia la banana con una forchetta in una ciotola.",
               "Unisci l'uovo, i fiocchi d'avena e il latte; mescola fino a un impasto morbido.",
               "Scalda un filo d'olio in padella antiaderente e cuoci piccole frittelle, 1–2 minuti per lato.",
-              "Servi con Cachi ben maturo, a cucchiaio."
+              "Servi con clementine pelate a vivo (senza semi né pellicine) e tagliate a pezzetti piccoli."
             ]
           }
         ],
         "bevanda": "Latte intero (1 bicchiere)",
-        "sicurezza": "Cachi ben maturo, a cucchiaio o a pezzetti piccoli."
+        "sicurezza": "Clementine pelate a vivo, senza semi né pellicine, a pezzetti piccoli (mai spicchi interi)."
       }
     },
     "dom": {
@@ -1202,7 +1216,7 @@
             "ingredienti": [
               {
                 "nome": "Pane integrale",
-                "g": 40,
+                "g": 45,
                 "prodotto": "pane_integrale"
               },
               {
@@ -1212,12 +1226,12 @@
               },
               {
                 "nome": "Banana",
-                "g": 60,
+                "g": 70,
                 "prodotto": "banana"
               },
               {
                 "nome": "Kiwi",
-                "g": 50,
+                "g": 60,
                 "prodotto": "kiwi"
               }
             ],
@@ -1225,7 +1239,7 @@
               "Tosta leggermente le fette di pane integrale (tostapane, padella o forno).",
               "Spalma il burro di arachidi 100% sul pane in uno strato sottile.",
               "Taglia la banana a rondelle e disponile sopra il burro di arachidi.",
-              "Servi con Kiwi a pezzetti piccoli a lato.",
+              "Servi con kiwi a pezzetti piccoli a lato.",
               "Per David: burro di arachidi spalmato sottile, mai a cucchiaiate; banana a fettine sottili."
             ]
           }
@@ -1287,7 +1301,7 @@
             "istruzioni": [
               "Versa i fiocchi d'avena nel pentolino con l'acqua indicata.",
               "Cuoci a fuoco basso 4–5 minuti mescolando, fino a una crema.",
-              "Fuori dal fuoco completa con Pere a fettine sottili e Mandorle."
+              "Fuori dal fuoco completa con pere a fettine sottili e mandorle."
             ]
           }
         ],
@@ -1306,12 +1320,12 @@
               },
               {
                 "nome": "Latte intero",
-                "ml": 140,
+                "ml": 150,
                 "prodotto": "latte_intero"
               },
               {
                 "nome": "Pere",
-                "g": 60,
+                "g": 70,
                 "prodotto": "pere"
               },
               {
@@ -1324,7 +1338,7 @@
               "Scalda il latte in un pentolino senza farlo bollire.",
               "Unisci i fiocchi d'avena.",
               "Cuoci a fuoco basso 4–5 minuti mescolando, fino a una crema.",
-              "Fuori dal fuoco completa con Pere a pezzetti piccoli e il burro di arachidi (mescolato, liscio)."
+              "Fuori dal fuoco completa con pere a pezzetti piccoli e il burro di arachidi (mescolato, liscio)."
             ]
           }
         ],
@@ -1377,17 +1391,17 @@
             "ingredienti": [
               {
                 "nome": "Pane integrale",
-                "g": 40,
+                "g": 45,
                 "prodotto": "pane_integrale"
               },
               {
                 "nome": "Ricotta",
-                "g": 40,
+                "g": 45,
                 "prodotto": "ricotta"
               },
               {
                 "nome": "Avocado",
-                "g": 45,
+                "g": 50,
                 "prodotto": "avocado"
               }
             ],
@@ -1445,17 +1459,17 @@
             "ingredienti": [
               {
                 "nome": "Yogurt intero",
-                "g": 130,
+                "g": 140,
                 "prodotto": "yogurt_intero"
               },
               {
                 "nome": "Fiocchi d'avena (ammollati)",
-                "g": 25,
+                "g": 30,
                 "prodotto": "avena"
               },
               {
                 "nome": "Mele",
-                "g": 60,
+                "g": 70,
                 "prodotto": "mele"
               },
               {
@@ -1477,7 +1491,7 @@
     },
     "gio": {
       "flavio": {
-        "titolo": "Porridge d'avena con mele",
+        "titolo": "Porridge d'avena con kiwi",
         "preparazioni": [
           {
             "etichetta": "il porridge d'avena",
@@ -1492,9 +1506,9 @@
                 "ml": 120
               },
               {
-                "nome": "Mele",
+                "nome": "Kiwi",
                 "g": 100,
-                "prodotto": "mele"
+                "prodotto": "kiwi"
               },
               {
                 "nome": "Semi di lino macinati",
@@ -1504,9 +1518,8 @@
             ],
             "istruzioni": [
               "Versa i fiocchi d'avena nel pentolino con l'acqua indicata.",
-              "Grattugia la mela e uniscila all'avena, così cuoce insieme.",
               "Cuoci a fuoco basso 4–5 minuti mescolando, fino a una crema.",
-              "Fuori dal fuoco completa con Semi di lino macinati."
+              "Fuori dal fuoco completa con kiwi a pezzetti e semi di lino macinati."
             ]
           }
         ],
@@ -1525,12 +1538,12 @@
               },
               {
                 "nome": "Fiocchi d'avena (ammollati)",
-                "g": 20,
+                "g": 25,
                 "prodotto": "avena"
               },
               {
                 "nome": "Kiwi",
-                "g": 80,
+                "g": 90,
                 "prodotto": "kiwi"
               },
               {
@@ -1550,7 +1563,7 @@
             "ingredienti": [
               {
                 "nome": "Pane integrale",
-                "g": 30,
+                "g": 35,
                 "prodotto": "pane_integrale"
               },
               {
@@ -1560,14 +1573,14 @@
               },
               {
                 "nome": "Pere",
-                "g": 40,
+                "g": 50,
                 "prodotto": "pere"
               }
             ],
             "istruzioni": [
               "Tosta leggermente il pane integrale.",
               "Spalma la ricotta sul pane.",
-              "Completa con Pere a pezzetti piccoli."
+              "Completa con pere a pezzetti piccoli."
             ]
           }
         ],
@@ -1626,12 +1639,12 @@
               },
               {
                 "nome": "Spinaci",
-                "g": 30,
+                "g": 35,
                 "prodotto": "spinaci"
               },
               {
                 "nome": "Pane integrale",
-                "g": 35,
+                "g": 45,
                 "prodotto": "pane_integrale"
               },
               {
@@ -1654,7 +1667,7 @@
     },
     "sab": {
       "flavio": {
-        "titolo": "Albumi strapazzati con clementine e noci",
+        "titolo": "Albumi strapazzati con pere e noci",
         "preparazioni": [
           {
             "etichetta": "gli albumi strapazzati",
@@ -1678,12 +1691,12 @@
             ]
           },
           {
-            "etichetta": "il piatto di clementine e noci",
+            "etichetta": "il piatto di pere e noci",
             "ingredienti": [
               {
-                "nome": "Clementine",
+                "nome": "Pere",
                 "g": 80,
-                "prodotto": "clementine"
+                "prodotto": "pere"
               },
               {
                 "nome": "Noci",
@@ -1692,7 +1705,7 @@
               }
             ],
             "istruzioni": [
-              "Disponi Clementine a spicchi in una ciotola.",
+              "Disponi pere a fettine sottili in una ciotola.",
               "Completa con le noci tritate grossolanamente."
             ]
           }
@@ -1708,7 +1721,7 @@
             "ingredienti": [
               {
                 "nome": "Fiocchi d'avena",
-                "g": 35,
+                "g": 40,
                 "prodotto": "avena"
               },
               {
@@ -1718,17 +1731,17 @@
               },
               {
                 "nome": "Banana",
-                "g": 60,
+                "g": 70,
                 "prodotto": "banana"
               },
               {
-                "nome": "Clementine",
-                "g": 50,
-                "prodotto": "clementine"
+                "nome": "Kiwi",
+                "g": 60,
+                "prodotto": "kiwi"
               },
               {
                 "nome": "Latte intero (per l'impasto)",
-                "ml": 30,
+                "ml": 35,
                 "prodotto": "latte_intero"
               },
               {
@@ -1741,12 +1754,12 @@
               "Schiaccia la banana con una forchetta in una ciotola.",
               "Unisci l'uovo, i fiocchi d'avena e il latte; mescola fino a un impasto morbido.",
               "Scalda un filo d'olio in padella antiaderente e cuoci piccole frittelle, 1–2 minuti per lato.",
-              "Servi con Clementine pelate a vivo (senza semi né pellicine) e tagliate a pezzetti piccoli."
+              "Servi con kiwi a pezzetti piccoli."
             ]
           }
         ],
         "bevanda": "Latte intero (1 bicchiere)",
-        "sicurezza": "Clementine pelate a vivo, senza semi né pellicine, a pezzetti piccoli (mai spicchi interi)."
+        "sicurezza": "Kiwi a pezzetti piccoli."
       }
     },
     "dom": {
@@ -1819,7 +1832,7 @@
             "ingredienti": [
               {
                 "nome": "Pane integrale",
-                "g": 40,
+                "g": 45,
                 "prodotto": "pane_integrale"
               },
               {
@@ -1829,26 +1842,26 @@
               },
               {
                 "nome": "Banana",
-                "g": 60,
+                "g": 70,
                 "prodotto": "banana"
               },
               {
-                "nome": "Cachi",
-                "g": 50,
-                "prodotto": "cachi"
+                "nome": "Arance",
+                "g": 60,
+                "prodotto": "arance"
               }
             ],
             "istruzioni": [
               "Tosta leggermente le fette di pane integrale (tostapane, padella o forno).",
               "Spalma il burro di arachidi 100% sul pane in uno strato sottile.",
               "Taglia la banana a rondelle e disponile sopra il burro di arachidi.",
-              "Servi con Cachi ben maturo, a cucchiaio a lato.",
+              "Servi con arance pelate a vivo (senza semi né pellicine) e tagliate a pezzetti piccoli a lato.",
               "Per David: burro di arachidi spalmato sottile, mai a cucchiaiate; banana a fettine sottili."
             ]
           }
         ],
         "bevanda": "Latte intero (1 bicchiere)",
-        "sicurezza": "Cachi ben maturo, a cucchiaio o a pezzetti piccoli; burro di arachidi spalmato in strato sottile (mai a cucchiaiate); banana a fettine sottili."
+        "sicurezza": "Arance pelate a vivo, senza semi né pellicine, a pezzetti piccoli (mai spicchi interi); burro di arachidi spalmato in strato sottile (mai a cucchiaiate); banana a fettine sottili."
       }
     }
   },
@@ -1904,7 +1917,7 @@
             "istruzioni": [
               "Versa i fiocchi d'avena nel pentolino con l'acqua indicata.",
               "Cuoci a fuoco basso 4–5 minuti mescolando, fino a una crema.",
-              "Fuori dal fuoco completa con Pere a fettine sottili e Mandorle."
+              "Fuori dal fuoco completa con pere a fettine sottili e mandorle."
             ]
           }
         ],
@@ -1923,12 +1936,12 @@
               },
               {
                 "nome": "Latte intero",
-                "ml": 140,
+                "ml": 150,
                 "prodotto": "latte_intero"
               },
               {
                 "nome": "Pere",
-                "g": 60,
+                "g": 70,
                 "prodotto": "pere"
               },
               {
@@ -1941,7 +1954,7 @@
               "Scalda il latte in un pentolino senza farlo bollire.",
               "Unisci i fiocchi d'avena.",
               "Cuoci a fuoco basso 4–5 minuti mescolando, fino a una crema.",
-              "Fuori dal fuoco completa con Pere a pezzetti piccoli e il burro di arachidi (mescolato, liscio)."
+              "Fuori dal fuoco completa con pere a pezzetti piccoli e il burro di arachidi (mescolato, liscio)."
             ]
           }
         ],
@@ -1994,17 +2007,17 @@
             "ingredienti": [
               {
                 "nome": "Pane integrale",
-                "g": 40,
+                "g": 45,
                 "prodotto": "pane_integrale"
               },
               {
                 "nome": "Ricotta",
-                "g": 40,
+                "g": 45,
                 "prodotto": "ricotta"
               },
               {
                 "nome": "Avocado",
-                "g": 45,
+                "g": 50,
                 "prodotto": "avocado"
               }
             ],
@@ -2062,17 +2075,17 @@
             "ingredienti": [
               {
                 "nome": "Yogurt intero",
-                "g": 130,
+                "g": 140,
                 "prodotto": "yogurt_intero"
               },
               {
                 "nome": "Fiocchi d'avena (ammollati)",
-                "g": 25,
+                "g": 30,
                 "prodotto": "avena"
               },
               {
                 "nome": "Mele",
-                "g": 60,
+                "g": 70,
                 "prodotto": "mele"
               },
               {
@@ -2094,7 +2107,7 @@
     },
     "gio": {
       "flavio": {
-        "titolo": "Porridge d'avena con mele",
+        "titolo": "Porridge d'avena con kiwi",
         "preparazioni": [
           {
             "etichetta": "il porridge d'avena",
@@ -2109,9 +2122,9 @@
                 "ml": 120
               },
               {
-                "nome": "Mele",
+                "nome": "Kiwi",
                 "g": 100,
-                "prodotto": "mele"
+                "prodotto": "kiwi"
               },
               {
                 "nome": "Semi di lino macinati",
@@ -2121,9 +2134,8 @@
             ],
             "istruzioni": [
               "Versa i fiocchi d'avena nel pentolino con l'acqua indicata.",
-              "Grattugia la mela e uniscila all'avena, così cuoce insieme.",
               "Cuoci a fuoco basso 4–5 minuti mescolando, fino a una crema.",
-              "Fuori dal fuoco completa con Semi di lino macinati."
+              "Fuori dal fuoco completa con kiwi a pezzetti e semi di lino macinati."
             ]
           }
         ],
@@ -2142,12 +2154,12 @@
               },
               {
                 "nome": "Fiocchi d'avena (ammollati)",
-                "g": 20,
+                "g": 25,
                 "prodotto": "avena"
               },
               {
                 "nome": "Kiwi",
-                "g": 80,
+                "g": 90,
                 "prodotto": "kiwi"
               },
               {
@@ -2167,7 +2179,7 @@
             "ingredienti": [
               {
                 "nome": "Pane integrale",
-                "g": 30,
+                "g": 35,
                 "prodotto": "pane_integrale"
               },
               {
@@ -2177,14 +2189,14 @@
               },
               {
                 "nome": "Pere",
-                "g": 40,
+                "g": 50,
                 "prodotto": "pere"
               }
             ],
             "istruzioni": [
               "Tosta leggermente il pane integrale.",
               "Spalma la ricotta sul pane.",
-              "Completa con Pere a pezzetti piccoli."
+              "Completa con pere a pezzetti piccoli."
             ]
           }
         ],
@@ -2243,12 +2255,12 @@
               },
               {
                 "nome": "Spinaci",
-                "g": 30,
+                "g": 35,
                 "prodotto": "spinaci"
               },
               {
                 "nome": "Pane integrale",
-                "g": 35,
+                "g": 45,
                 "prodotto": "pane_integrale"
               },
               {
@@ -2271,7 +2283,7 @@
     },
     "sab": {
       "flavio": {
-        "titolo": "Albumi strapazzati con clementine e noci",
+        "titolo": "Albumi strapazzati con pere e noci",
         "preparazioni": [
           {
             "etichetta": "gli albumi strapazzati",
@@ -2295,12 +2307,12 @@
             ]
           },
           {
-            "etichetta": "il piatto di clementine e noci",
+            "etichetta": "il piatto di pere e noci",
             "ingredienti": [
               {
-                "nome": "Clementine",
+                "nome": "Pere",
                 "g": 80,
-                "prodotto": "clementine"
+                "prodotto": "pere"
               },
               {
                 "nome": "Noci",
@@ -2309,7 +2321,7 @@
               }
             ],
             "istruzioni": [
-              "Disponi Clementine a spicchi in una ciotola.",
+              "Disponi pere a fettine sottili in una ciotola.",
               "Completa con le noci tritate grossolanamente."
             ]
           }
@@ -2325,7 +2337,7 @@
             "ingredienti": [
               {
                 "nome": "Fiocchi d'avena",
-                "g": 35,
+                "g": 40,
                 "prodotto": "avena"
               },
               {
@@ -2335,17 +2347,17 @@
               },
               {
                 "nome": "Banana",
-                "g": 60,
+                "g": 70,
                 "prodotto": "banana"
               },
               {
-                "nome": "Clementine",
-                "g": 50,
-                "prodotto": "clementine"
+                "nome": "Kiwi",
+                "g": 60,
+                "prodotto": "kiwi"
               },
               {
                 "nome": "Latte intero (per l'impasto)",
-                "ml": 30,
+                "ml": 35,
                 "prodotto": "latte_intero"
               },
               {
@@ -2358,12 +2370,12 @@
               "Schiaccia la banana con una forchetta in una ciotola.",
               "Unisci l'uovo, i fiocchi d'avena e il latte; mescola fino a un impasto morbido.",
               "Scalda un filo d'olio in padella antiaderente e cuoci piccole frittelle, 1–2 minuti per lato.",
-              "Servi con Clementine pelate a vivo (senza semi né pellicine) e tagliate a pezzetti piccoli."
+              "Servi con kiwi a pezzetti piccoli."
             ]
           }
         ],
         "bevanda": "Latte intero (1 bicchiere)",
-        "sicurezza": "Clementine pelate a vivo, senza semi né pellicine, a pezzetti piccoli (mai spicchi interi)."
+        "sicurezza": "Kiwi a pezzetti piccoli."
       }
     },
     "dom": {
@@ -2436,7 +2448,7 @@
             "ingredienti": [
               {
                 "nome": "Pane integrale",
-                "g": 40,
+                "g": 45,
                 "prodotto": "pane_integrale"
               },
               {
@@ -2446,26 +2458,26 @@
               },
               {
                 "nome": "Banana",
-                "g": 60,
+                "g": 70,
                 "prodotto": "banana"
               },
               {
-                "nome": "Cachi",
-                "g": 50,
-                "prodotto": "cachi"
+                "nome": "Arance",
+                "g": 60,
+                "prodotto": "arance"
               }
             ],
             "istruzioni": [
               "Tosta leggermente le fette di pane integrale (tostapane, padella o forno).",
               "Spalma il burro di arachidi 100% sul pane in uno strato sottile.",
               "Taglia la banana a rondelle e disponile sopra il burro di arachidi.",
-              "Servi con Cachi ben maturo, a cucchiaio a lato.",
+              "Servi con arance pelate a vivo (senza semi né pellicine) e tagliate a pezzetti piccoli a lato.",
               "Per David: burro di arachidi spalmato sottile, mai a cucchiaiate; banana a fettine sottili."
             ]
           }
         ],
         "bevanda": "Latte intero (1 bicchiere)",
-        "sicurezza": "Cachi ben maturo, a cucchiaio o a pezzetti piccoli; burro di arachidi spalmato in strato sottile (mai a cucchiaiate); banana a fettine sottili."
+        "sicurezza": "Arance pelate a vivo, senza semi né pellicine, a pezzetti piccoli (mai spicchi interi); burro di arachidi spalmato in strato sottile (mai a cucchiaiate); banana a fettine sottili."
       }
     }
   }

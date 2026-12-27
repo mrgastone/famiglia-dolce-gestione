@@ -64,10 +64,10 @@ def frutti_di(ings):
 
 def taglio(i, child):
     """Come si serve un frutto (nome + taglio), sicuro per David."""
-    k, n = i['prodotto'], i['nome']
+    k, n = i['prodotto'], i['nome'].lower()   # minuscolo: sta a metà frase ("Servi con arance…")
     if k == 'uva': return f"{n} (acini tagliati a metà)" if child else n
     if k in BACCHE: return f"{n} schiacciate" if child else n
-    if k == 'mele': return f"{n} grattugiata"
+    if k == 'mele': return "mela grattugiata"
     if k == 'cachi': return f"{n} ben maturo, a cucchiaio" if child else f"{n} a pezzetti"
     if k in AGRUMI: return f"{n} pelate a vivo (senza semi né pellicine) e tagliate a pezzetti piccoli" if child else f"{n} a spicchi"
     if k == 'pere': return f"{n} a fettine sottili" if not child else f"{n} a pezzetti piccoli"
@@ -152,7 +152,7 @@ def istr(profilo, et, ings):
         if mele: s.append("Grattugia la mela e uniscila all'avena, così cuoce insieme.")
         s.append("Cuoci a fuoco basso 4–5 minuti mescolando, fino a una crema.")
         fin = list(altri)
-        semi = [i['nome'] for i in ings if i.get('prodotto') in ('lino', 'chia', 'mandorle', 'noci')]
+        semi = [i['nome'].lower() for i in ings if i.get('prodotto') in ('lino', 'chia', 'mandorle', 'noci')]
         if semi: fin.append(join_it(semi))
         if ha('crema_arachidi') or ha('crema_mandorle'): fin.append("il burro di arachidi (mescolato, liscio)")
         if fin: s.append("Fuori dal fuoco completa con " + join_it(fin) + ".")
@@ -342,6 +342,18 @@ MENU = {
                   '3': {'lun': 'pere', 'mer': 'mele', 'gio': ('kiwi', 'pere'), 'sab': 'kiwi', 'dom': 'arance'}},
         'flavio': {'1': {'lun': ('mele', None), 'mar': ('kiwi', 'mele'), 'gio': ('arance', None), 'sab': ('clementine', None), 'dom': ('mele', 'kiwi')},
                    '3': {'lun': ('pere', None), 'mar': ('kiwi', 'mele'), 'gio': ('kiwi', None), 'sab': ('pere', None), 'dom': ('mele', 'kiwi')}}},
+    # Gennaio 2027 (ciclo da lunedì 04/01, parte da solo da src/data/prossimo/) — stagionalità
+    # verificata il 27/12/2026 (calendario ASL 2026: arance, clementine, kiwi, limoni, mandarini,
+    # mele, pere, pompelmi; Dissapore; Gambero Rosso). Solo ricette già verificate (nessuna nuova):
+    # porridge alle pere / alla mela grattugiata / con kiwi / all'arancia, frullato kiwi-mela con
+    # soia, overnight oats, toast ricotta e pere, frittelle avena-banana, toast burro di arachidi e
+    # banana. Agrumi a David solo come frutta a lato, pelati a vivo. Dosi '4anni' (David 4a 1–2m).
+    # Pausa vacanze 28/12/2026–08/01/2027 (src/data/pausa.json): il menù si usa da sabato 09/01.
+    'roma-gennaio': {'stagione': 'inverno', 'dosiDavid': '4anni',
+        'david': {'1': {'lun': 'pere', 'mer': 'mele', 'gio': ('kiwi', 'pere'), 'sab': 'arance', 'dom': 'clementine'},
+                  '3': {'lun': 'mele', 'mer': 'pere', 'gio': ('kiwi', 'pere'), 'sab': 'kiwi', 'dom': 'arance'}},
+        'flavio': {'1': {'lun': ('pere', None), 'mar': ('kiwi', 'mele'), 'gio': ('arance', None), 'sab': ('clementine', None), 'dom': ('mele', 'kiwi')},
+                   '3': {'lun': ('mele', None), 'mar': ('kiwi', 'mele'), 'gio': ('kiwi', None), 'sab': ('pere', None), 'dom': ('mele', 'kiwi')}}},
 }
 
 def build_week(chiave, variant):
@@ -365,8 +377,8 @@ def scrivi(path, obj):
     with open(path, 'w', encoding='utf-8') as fh:
         json.dump(obj, fh, ensure_ascii=False, indent=2)
 
-LIVE = 'roma-novembre'         # menu in corso → src/data/colazioni.json
-PROSSIMO = 'roma-dicembre'     # mese dopo, parte da solo dal suo inizioCiclo → src/data/prossimo/
+LIVE = 'roma-dicembre'         # menu in corso → src/data/colazioni.json
+PROSSIMO = 'roma-gennaio'      # mese dopo, parte da solo dal suo inizioCiclo → src/data/prossimo/
                                # (None se non c'è; stagione.json del prossimo si scrive a mano)
 if __name__ == '__main__':
     os.makedirs(BASE + '_staging', exist_ok=True)

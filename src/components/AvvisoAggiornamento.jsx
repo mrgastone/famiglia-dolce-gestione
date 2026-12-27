@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Leaf, ShoppingBasket } from 'lucide-react'
-import avviso from '../data/avviso.json'
+import datiAvvisi from '../data/avviso.json'
 
 // Pop-up informativo all'apertura dell'app, attivo solo tra `dal` e `fino` (date locali,
 // estremi inclusi) definiti in src/data/avviso.json. Si mostra una volta al giorno per
 // dispositivo: chiuso con un bottone, ricompare solo il giorno dopo (se ancora nel periodo).
+// Il JSON può contenere un solo avviso oppure { "avvisi": [...] }: si mostra il primo attivo
+// oggi (così si preparano in anticipo più avvisi, es. partenza e rientro da una vacanza).
 // Per un nuovo avviso basta cambiare `id`, date e testi nel JSON.
+const AVVISI = datiAvvisi.avvisi ?? [datiAvvisi]
 
 function oggiLocale() {
   const d = new Date()
@@ -14,19 +17,19 @@ function oggiLocale() {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
 }
 
-const chiave = (giorno) => `famigliaDolce.avviso.${avviso.id}.${giorno}`
+const chiave = (avviso, giorno) => `famigliaDolce.avviso.${avviso.id}.${giorno}`
 
-function giaVistoOggi(giorno) {
+function giaVistoOggi(avviso, giorno) {
   try {
-    return window.localStorage.getItem(chiave(giorno)) === '1'
+    return window.localStorage.getItem(chiave(avviso, giorno)) === '1'
   } catch {
     return false
   }
 }
 
-function segnaVisto(giorno) {
+function segnaVisto(avviso, giorno) {
   try {
-    window.localStorage.setItem(chiave(giorno), '1')
+    window.localStorage.setItem(chiave(avviso, giorno), '1')
   } catch {
     // Safari privato può negare localStorage: l'avviso riapparirà, pazienza
   }
@@ -35,13 +38,14 @@ function segnaVisto(giorno) {
 export default function AvvisoAggiornamento() {
   const navigate = useNavigate()
   const okRef = useRef(null)
-  const [aperto, setAperto] = useState(() => {
+  const [avviso] = useState(() => {
     const g = oggiLocale()
-    return Boolean(avviso.attivo) && g >= avviso.dal && g <= avviso.fino && !giaVistoOggi(g)
+    return AVVISI.find((a) => Boolean(a?.attivo) && g >= a.dal && g <= a.fino) ?? null
   })
+  const [aperto, setAperto] = useState(() => Boolean(avviso) && !giaVistoOggi(avviso, oggiLocale()))
 
   function chiudi() {
-    segnaVisto(oggiLocale())
+    segnaVisto(avviso, oggiLocale())
     setAperto(false)
   }
 

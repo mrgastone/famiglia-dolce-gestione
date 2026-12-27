@@ -1,9 +1,9 @@
 {
-  "etichetta": "Dicembre 2026 · Roma",
-  "mese": "Dicembre 2026",
+  "etichetta": "Gennaio 2027 · Roma",
+  "mese": "Gennaio 2027",
   "citta": "Roma",
-  "inizioCiclo": "2026-11-30",
-  "scadenza": "2027-01-03",
+  "inizioCiclo": "2027-01-04",
+  "scadenza": "2027-01-31",
   "fruttaDiStagione": [
     "Arance",
     "Clementine",
@@ -11,8 +11,7 @@
     "Kiwi",
     "Mele",
     "Pere",
-    "Cachi",
-    "Melagrana",
+    "Pompelmi",
     "Limoni"
   ],
   "verduraDiStagione": [
@@ -20,13 +19,15 @@
     "Broccoli",
     "Cavolfiore",
     "Cavolo nero",
+    "Cavoletti di Bruxelles",
     "Verza",
     "Cime di rapa",
     "Finocchi",
     "Radicchio",
     "Carciofi",
-    "Zucca",
+    "Cardi",
     "Bietole",
+    "Carote",
     "Topinambur"
   ]
 }
