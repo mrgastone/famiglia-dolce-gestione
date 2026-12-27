@@ -14,21 +14,42 @@ import {
   Archive,
   ChevronLeft,
   ScanSearch,
+  Ticket,
 } from 'lucide-react'
-import { CATEGORIE, PERSONE, categoriaById, nomeUtente, puoControllareScontrini } from './costanti.js'
+import {
+  CATEGORIE,
+  PERSONE,
+  categoriaById,
+  nomeUtente,
+  puoControllareScontrini,
+  puoCaricareTicket,
+  VALORE_TICKET_CENT,
+  MAX_TICKET_PAGAMENTO,
+  SOGLIA_TICKET_BASSI,
+} from './costanti.js'
 import { parseEuroToCent, formattaEuro, meseCorrente, meseDi, dataLeggibile, oraLeggibile, nomeMese } from './lib/soldi.js'
-import { riepilogoMesi } from './lib/riepilogo.js'
-import { listaMovimenti, aggiungi, elimina, urlScontrino, urlScontrini, pulisciVecchie, sottoscrivi, cloud } from './dati.js'
+import { riepilogoMesi, totaleSpesaCent, saldoTicket, datiPerCategoria } from './lib/riepilogo.js'
+import {
+  listaMovimenti,
+  aggiungi,
+  elimina,
+  urlScontrino,
+  urlScontrini,
+  pulisciVecchie,
+  sottoscrivi,
+  ticketAttivi,
+  cloud,
+} from './dati.js'
 import { useAuth } from './Auth.jsx'
 import GraficoCategorie from './components/GraficoCategorie.jsx'
 
 const BASE = import.meta.env.BASE_URL
 
 // ── Campi del modulo ────────────────────────────────────────────────────────
-function CampoImporto({ valore, onChange }) {
+function CampoImporto({ valore, onChange, label = 'Importo (€)' }) {
   return (
     <div>
-      <label className="block font-semibold text-stone-700 mb-1.5">Importo (€)</label>
+      <label className="block font-semibold text-stone-700 mb-1.5">{label}</label>
       <input
         inputMode="decimal"
         type="text"
@@ -124,16 +145,89 @@ function ModaleEntrata({ onChiudi, onConferma, personaDefault }) {
   )
 }
 
-function ModaleSpesa({ onChiudi, onConferma, personaDefault }) {
+// Contatore − / + per il numero di ticket (interi, da 0 a `max`).
+function CampoTicket({ valore, onChange, max, label, aiuto }) {
+  const btn =
+    'w-12 h-12 rounded-2xl border-2 border-stone-200 bg-white text-2xl font-bold text-stone-700 disabled:opacity-30 active:scale-95 transition-transform'
+  return (
+    <div>
+      <label className="block font-semibold text-stone-700 mb-1.5">{label}</label>
+      <div className="flex items-center gap-3">
+        <button type="button" className={btn} disabled={valore <= 0} onClick={() => onChange(valore - 1)} aria-label="Un ticket in meno">
+          −
+        </button>
+        <span className="min-w-[3ch] text-center font-display font-bold text-3xl text-stone-800">{valore}</span>
+        <button type="button" className={btn} disabled={valore >= max} onClick={() => onChange(valore + 1)} aria-label="Un ticket in più">
+          +
+        </button>
+        <span className="text-stone-500 font-semibold">= {formattaEuro(valore * VALORE_TICKET_CENT)}</span>
+      </div>
+      {aiuto ? <p className="text-stone-400 text-xs mt-1.5">{aiuto}</p> : null}
+    </div>
+  )
+}
+
+function ModaleTicket({ onChiudi, onConferma, personaDefault }) {
+  const [quanti, setQuanti] = useState('')
+  const [nota, setNota] = useState('')
+  const [attesa, setAttesa] = useState(false)
+  const n = /^\d+$/.test(quanti.trim()) ? Number(quanti.trim()) : NaN
+  const valido = Number.isInteger(n) && n > 0 && n <= 500
+
+  return (
+    <Modale titolo="Ricarica ticket Edenred" onChiudi={onChiudi}>
+      <div className="space-y-4">
+        <div>
+          <label className="block font-semibold text-stone-700 mb-1.5">Quanti ticket sono stati caricati?</label>
+          <input
+            inputMode="numeric"
+            type="text"
+            value={quanti}
+            onChange={(e) => setQuanti(e.target.value)}
+            placeholder="0"
+            className="w-full rounded-2xl border-2 border-stone-200 bg-white px-4 py-3 text-2xl font-bold text-stone-800 focus:border-salvia outline-none"
+          />
+          <p className="text-stone-400 text-xs mt-1.5">
+            Ogni ticket vale {formattaEuro(VALORE_TICKET_CENT)}. Non tocca i contanti della cassa.
+          </p>
+        </div>
+        <CampoTesto label="Nota (facoltativa)" valore={nota} onChange={setNota} />
+        <button
+          disabled={!valido || attesa}
+          onClick={async () => {
+            setAttesa(true)
+            await onConferma({
+              importoCent: 0,
+              ticket: n,
+              persona: PERSONE.includes(personaDefault) ? personaDefault : 'Flavio',
+              nota: nota || 'Ricarica ticket Edenred',
+            })
+          }}
+          className="w-full rounded-2xl bg-salvia text-white font-bold py-4 text-lg disabled:opacity-40 active:scale-95 transition-transform"
+        >
+          {attesa ? 'Salvo…' : valido ? `Carica ${n} ticket (${formattaEuro(n * VALORE_TICKET_CENT)})` : 'Carica ticket'}
+        </button>
+      </div>
+    </Modale>
+  )
+}
+
+function ModaleSpesa({ onChiudi, onConferma, personaDefault, ticketDisponibili }) {
   const [importo, setImporto] = useState('')
+  const [ticket, setTicket] = useState(0)
   const [categoria, setCategoria] = useState('cibo')
   const [persona, setPersona] = useState(PERSONE.includes(personaDefault) ? personaDefault : PERSONE[0])
   const [nota, setNota] = useState('')
   const [foto, setFoto] = useState(null)
   const [anteprima, setAnteprima] = useState(null)
   const [attesa, setAttesa] = useState(false)
-  const cent = parseEuroToCent(importo)
-  const valido = Number.isFinite(cent) && cent > 0 && !!foto
+  // ticketDisponibili = null → funzione ticket non attiva (colonna assente in Supabase)
+  const conTicket = ticketDisponibili !== null && ticketDisponibili > 0
+  const maxTicket = conTicket ? Math.min(MAX_TICKET_PAGAMENTO, ticketDisponibili) : 0
+  // con i ticket la parte in contanti può essere zero (campo vuoto = 0 €)
+  const cent = ticket > 0 && importo.trim() === '' ? 0 : parseEuroToCent(importo)
+  const totale = (Number.isFinite(cent) ? cent : 0) + ticket * VALORE_TICKET_CENT
+  const valido = Number.isFinite(cent) && cent >= 0 && totale > 0 && !!foto
 
   function scegliFoto(e) {
     const f = e.target.files?.[0]
@@ -148,7 +242,28 @@ function ModaleSpesa({ onChiudi, onConferma, personaDefault }) {
   return (
     <Modale titolo="Registra una spesa" onChiudi={onChiudi}>
       <div className="space-y-4">
-        <CampoImporto valore={importo} onChange={setImporto} />
+        <CampoImporto
+          valore={importo}
+          onChange={setImporto}
+          label={conTicket ? 'Pagato in contanti (€)' : 'Importo (€)'}
+        />
+        {conTicket ? (
+          <div className="rounded-2xl bg-white border-2 border-stone-200 p-3 space-y-2">
+            <CampoTicket
+              valore={ticket}
+              onChange={setTicket}
+              max={maxTicket}
+              label="Pagato con ticket Edenred"
+              aiuto={`Solo se hai usato la carta Edenred. Massimo ${MAX_TICKET_PAGAMENTO} ticket per pagamento · disponibili ${ticketDisponibili}.`}
+            />
+            {ticket > 0 ? (
+              <p className="text-stone-600 text-sm font-semibold">
+                Totale scontrino: {formattaEuro(totale)}
+                {cent > 0 ? ` (${formattaEuro(cent)} contanti + ${formattaEuro(ticket * VALORE_TICKET_CENT)} ticket)` : ' (tutto in ticket)'}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
         <CampoSelect
           label="Tipologia di spesa"
           valore={categoria}
@@ -194,11 +309,11 @@ function ModaleSpesa({ onChiudi, onConferma, personaDefault }) {
           disabled={!valido || attesa}
           onClick={async () => {
             setAttesa(true)
-            await onConferma({ importoCent: cent, categoria, persona, nota: nota || null, foto })
+            await onConferma({ importoCent: cent, ticket, categoria, persona, nota: nota || null, foto })
           }}
           className="w-full rounded-2xl bg-terracotta text-white font-bold py-4 text-lg disabled:opacity-40 active:scale-95 transition-transform"
         >
-          {attesa ? 'Salvo…' : `Registra spesa ${valido ? formattaEuro(cent) : ''}`}
+          {attesa ? 'Salvo…' : `Registra spesa ${valido ? formattaEuro(totale) : ''}`}
         </button>
         {!foto ? <p className="text-stone-400 text-xs text-center">La foto dello scontrino è obbligatoria.</p> : null}
       </div>
@@ -217,8 +332,17 @@ function VisoreScontrino({ url, onChiudi }) {
   )
 }
 
+// Importo leggibile di un movimento: contanti, ticket o entrambi ("12,00 € + 4 ticket").
+function importoMovimento(m) {
+  const t = m.ticket || 0
+  if (!t) return formattaEuro(m.importoCent)
+  const tk = `${t} ticket`
+  return m.importoCent > 0 ? `${formattaEuro(m.importoCent)} + ${tk}` : tk
+}
+
 function RigaMovimento({ m, onScontrino, onElimina }) {
   const entrata = m.tipo === 'entrata'
+  const ricaricaTicket = entrata && (m.ticket || 0) > 0 && m.importoCent === 0
   const cat = !entrata ? categoriaById(m.categoria) : null
   return (
     <li className="py-2.5 flex items-center gap-3">
@@ -226,11 +350,11 @@ function RigaMovimento({ m, onScontrino, onElimina }) {
         className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-white"
         style={{ backgroundColor: entrata ? '#7C9A6B' : cat?.colore || '#C97B4A' }}
       >
-        {entrata ? <Plus size={18} /> : <Minus size={18} />}
+        {ricaricaTicket ? <Ticket size={18} /> : entrata ? <Plus size={18} /> : <Minus size={18} />}
       </span>
       <div className="min-w-0 flex-1">
         <p className="font-bold text-stone-800 leading-tight truncate">
-          {entrata ? 'Aggiunta in cassa' : cat?.nome}
+          {ricaricaTicket ? 'Ricarica ticket Edenred' : entrata ? 'Aggiunta in cassa' : cat?.nome}
           {m.persona ? <span className="text-stone-400 font-semibold"> · {m.persona}</span> : null}
         </p>
         <p className="text-stone-400 text-xs truncate">
@@ -245,7 +369,7 @@ function RigaMovimento({ m, onScontrino, onElimina }) {
       ) : null}
       <span className={`font-bold whitespace-nowrap ${entrata ? 'text-salvia-scuro' : 'text-terracotta'}`}>
         {entrata ? '+' : '−'}
-        {formattaEuro(m.importoCent)}
+        {importoMovimento(m)}
       </span>
       <button onClick={() => onElimina(m)} className="text-stone-300 hover:text-red-400 shrink-0 p-1" aria-label="Elimina">
         <Trash2 size={16} />
@@ -259,13 +383,16 @@ function CardMeseArchivio({ r, onScontrino, onElimina }) {
     <div className="rounded-3xl bg-white shadow-card p-5">
       <div className="flex items-baseline justify-between gap-2">
         <h3 className="font-display text-xl font-bold text-stone-800 capitalize">{r.label}</h3>
-        <span className="text-terracotta font-bold">−{formattaEuro(r.speso)}</span>
+        <span className="text-terracotta font-bold">−{formattaEuro(r.spesoTotale)}</span>
       </div>
       <p className="text-stone-400 text-sm mb-3">
+        {r.ticketUsati > 0
+          ? `Contanti ${formattaEuro(r.speso)} + ${r.ticketUsati} ticket (${formattaEuro(r.ticketUsati * VALORE_TICKET_CENT)}) · `
+          : ''}
         Aggiunto {formattaEuro(r.aggiunto)} · saldo a fine mese{' '}
         <b className="text-salvia-scuro">{formattaEuro(r.saldoFine)}</b>
       </p>
-      <GraficoCategorie dati={r.datiCategorie} totaleCent={r.speso} etichetta="Speso" />
+      <GraficoCategorie dati={r.datiCategorie} totaleCent={r.spesoTotale} etichetta="Speso" />
       <details className="mt-3">
         <summary className="cursor-pointer text-stone-500 font-semibold text-sm select-none">
           Vedi i {r.movimenti.length} movimenti
@@ -328,8 +455,13 @@ function SchedaControllo({ m, url, onIngrandisci }) {
       <div className="p-3">
         <p className="text-stone-400 font-semibold uppercase text-[10px] tracking-wide">Dichiarato</p>
         <p className="font-display font-bold text-2xl text-terracotta leading-tight">
-          {formattaEuro(m.importoCent)}
+          {formattaEuro(totaleSpesaCent(m))}
         </p>
+        {m.ticket ? (
+          <p className="text-stone-500 text-xs font-semibold">
+            {formattaEuro(m.importoCent)} contanti + {m.ticket} ticket
+          </p>
+        ) : null}
         <p className="text-stone-500 text-xs font-semibold mt-1 truncate">
           {m.persona || '—'} · <span style={{ color: cat.colore }}>{cat.nome}</span>
         </p>
@@ -365,7 +497,7 @@ function ControlloScontriniOverlay({ movimenti, onChiudi, onIngrandisci }) {
     }
   }, [conFoto])
 
-  const totale = conFoto.reduce((s, m) => s + m.importoCent, 0)
+  const totale = conFoto.reduce((s, m) => s + totaleSpesaCent(m), 0)
 
   return (
     <div className="fixed inset-0 z-30 bg-crema overflow-y-auto">
@@ -410,7 +542,13 @@ export default function Cassa() {
   const [scontrinoAperto, setScontrinoAperto] = useState(null)
   const [archivioAperto, setArchivioAperto] = useState(false)
   const [controlloAperto, setControlloAperto] = useState(false)
+  const [ticketOn, setTicketOn] = useState(false)
   const puoControllare = puoControllareScontrini(user?.email)
+  const puoTicket = puoCaricareTicket(user?.email)
+
+  useEffect(() => {
+    ticketAttivi().then(setTicketOn)
+  }, [])
 
   const ricarica = useCallback(async () => {
     try {
@@ -445,12 +583,11 @@ export default function Cassa() {
     () => movimenti.filter((m) => m.tipo === 'uscita' && meseDi(m.data) === mese),
     [movimenti, mese],
   )
-  const speseMeseCent = usciteMese.reduce((s, m) => s + m.importoCent, 0)
-  const datiCategorie = CATEGORIE.map((c) => ({
-    nome: c.nome,
-    colore: c.colore,
-    valore: usciteMese.filter((m) => m.categoria === c.id).reduce((s, m) => s + m.importoCent, 0),
-  }))
+  // spese del mese = contanti + valore dei ticket usati
+  const speseMeseCent = usciteMese.reduce((s, m) => s + totaleSpesaCent(m), 0)
+  const ticketMese = usciteMese.reduce((s, m) => s + (m.ticket || 0), 0)
+  const datiCategorie = datiPerCategoria(usciteMese)
+  const ticketRimasti = useMemo(() => saldoTicket(movimenti), [movimenti])
   const movimentiMese = useMemo(
     () => movimenti.filter((m) => meseDi(m.data) === mese),
     [movimenti, mese],
@@ -468,6 +605,15 @@ export default function Cassa() {
       ricarica()
     } catch {
       window.alert('Non riesco a salvare: controlla la connessione.')
+    }
+  }
+  async function caricaTicket(dati) {
+    try {
+      await aggiungi({ tipo: 'entrata', ...dati })
+      setModale(null)
+      ricarica()
+    } catch {
+      window.alert('Non riesco a salvare la ricarica: controlla la connessione.')
     }
   }
   async function aggiungiSpesa({ foto, ...dati }) {
@@ -551,6 +697,9 @@ export default function Cassa() {
           </p>
           <p className="text-stone-500 text-sm mt-2">
             Spese di <span className="capitalize">{nomeMese(mese)}</span>: <span className="font-bold">{formattaEuro(speseMeseCent)}</span>
+            {ticketMese > 0 ? (
+              <span className="text-stone-400"> (di cui {formattaEuro(ticketMese * VALORE_TICKET_CENT)} in ticket)</span>
+            ) : null}
           </p>
           {cassaVuota ? (
             <p className="text-red-500 text-sm font-semibold mt-1">Attenzione: la cassa è a zero o in negativo.</p>
@@ -558,6 +707,33 @@ export default function Cassa() {
             <p className="text-red-500 text-sm font-semibold mt-1">Attenzione: chiedere soldi da aggiungere.</p>
           ) : null}
         </div>
+
+        {ticketOn ? (
+          <div className="rounded-3xl bg-white shadow-card p-4 flex items-center gap-3">
+            <div className="flex items-center justify-center w-11 h-11 rounded-2xl bg-salvia-tenue text-salvia-scuro shrink-0">
+              <Ticket size={22} strokeWidth={2.2} />
+            </div>
+            <div className="min-w-0 flex-1 leading-tight">
+              <p className="text-stone-400 font-semibold uppercase text-xs tracking-wide">Ticket Edenred</p>
+              <p className={`font-display font-bold text-2xl ${ticketRimasti <= SOGLIA_TICKET_BASSI ? 'text-red-500' : 'text-stone-800'}`}>
+                {ticketRimasti} ticket <span className="text-stone-400 text-base font-semibold">= {formattaEuro(ticketRimasti * VALORE_TICKET_CENT)}</span>
+              </p>
+              {ticketRimasti <= SOGLIA_TICKET_BASSI ? (
+                <p className="text-red-500 text-xs font-semibold">Ticket quasi finiti: avvisare Flavio.</p>
+              ) : (
+                <p className="text-stone-400 text-xs">Se paghi con la carta Edenred, indicalo quando registri la spesa.</p>
+              )}
+            </div>
+            {puoTicket ? (
+              <button
+                onClick={() => setModale('ticket')}
+                className="shrink-0 rounded-2xl bg-salvia-tenue text-salvia-scuro font-bold text-sm px-3 py-2 active:scale-95 transition-transform"
+              >
+                + Ricarica
+              </button>
+            ) : null}
+          </div>
+        ) : null}
 
         <div className="grid grid-cols-2 gap-3">
           <button
@@ -630,7 +806,15 @@ export default function Cassa() {
         <ModaleEntrata onChiudi={() => setModale(null)} onConferma={aggiungiEntrata} personaDefault={nomeLoggato} />
       ) : null}
       {modale === 'spesa' ? (
-        <ModaleSpesa onChiudi={() => setModale(null)} onConferma={aggiungiSpesa} personaDefault={nomeLoggato} />
+        <ModaleSpesa
+          onChiudi={() => setModale(null)}
+          onConferma={aggiungiSpesa}
+          personaDefault={nomeLoggato}
+          ticketDisponibili={ticketOn ? ticketRimasti : null}
+        />
+      ) : null}
+      {modale === 'ticket' && puoTicket ? (
+        <ModaleTicket onChiudi={() => setModale(null)} onConferma={caricaTicket} personaDefault={nomeLoggato} />
       ) : null}
       {archivioAperto ? (
         <ArchivioOverlay

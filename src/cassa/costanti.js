@@ -3,10 +3,28 @@ export const CATEGORIE = [
   { id: 'cibo', nome: 'Cibo', colore: '#7C9A6B' },
   { id: 'tintoria', nome: 'Tintoria', colore: '#4A90C9' },
   { id: 'animali', nome: 'Animali', colore: '#C97B4A' },
+  // detersivi, sacchetti, guanti, carta, prodotti per la pulizia: NON vanno in "Cibo"
+  { id: 'casa', nome: 'Casa e pulizia', colore: '#8E6BB0' },
   { id: 'altro', nome: 'Altro', colore: '#A8A29E' },
 ]
 
 export const PERSONE = ['Natasha', 'Lena', 'Flavio']
+
+// ── Ticket Edenred (buoni pasto elettronici sulla carta di Flavio) ──────────
+// Sono un "portafoglio" separato dai contanti: colonna `ticket` della tabella movimenti
+// (numero intero di buoni). Entrata con ticket>0 = ricarica; uscita con ticket>0 = buoni
+// usati per quella spesa. `importo_cent` resta SEMPRE la sola parte in contanti.
+export const VALORE_TICKET_CENT = 500 // 5 € a buono
+export const MAX_TICKET_PAGAMENTO = 8 // limite di legge per singolo pagamento (D.M. 122/2017)
+export const SOGLIA_TICKET_BASSI = 10 // sotto questa soglia si avvisa che stanno finendo
+
+// Chi può registrare le ricariche dei ticket (filtro di sola interfaccia, come sotto).
+export const EMAIL_TICKET = ['gastone@gmail.com']
+
+export function puoCaricareTicket(email) {
+  if (!email) return false
+  return EMAIL_TICKET.includes(email.toLowerCase())
+}
 
 export function categoriaById(id) {
   return CATEGORIE.find((c) => c.id === id) ?? { id, nome: id, colore: '#A8A29E' }

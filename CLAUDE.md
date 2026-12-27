@@ -392,7 +392,9 @@ Push su `main` → GitHub Actions compila e pubblica su Pages. Base path solo in
 Stesso repo, **build multi-pagina** (`vite.config.js` → input `index.html` + `cassa.html`).
 - Colazioni → `…/famiglia-dolce-gestione/` (aperta) ; Cassa → `…/cassa.html` (**login** obbligatorio).
 - Codice in `src/cassa/`: cassa contanti (saldo running, entrate/uscite, **foto scontrini**,
-  grafico a ciambella per categoria Cibo/Tintoria/Animali/Altro, persone Natasha/Lena/Flavio).
+  grafico a ciambella per categoria Cibo/Tintoria/Animali/**Casa e pulizia**/Altro, persone
+  Natasha/Lena/Flavio). "Casa e pulizia" (id `casa`, dal 27/12/2026) = detersivi, sacchetti,
+  guanti, carta, prodotti per la pulizia: non vanno più in "Cibo".
 - **Backend Supabase** (progetto `hrwefkasikedipgpstzp`): tabella `movimenti` + Storage `scontrini`
   (privato), RLS authenticated, login email/password. Config in `src/backendConfig.js` (publishable
   key, pubblica). Data layer `src/cassa/dati.js`; auth `src/cassa/Auth.jsx`; client `src/supabase.js`.
@@ -401,6 +403,19 @@ Stesso repo, **build multi-pagina** (`vite.config.js` → input `index.html` + `
   "Archivio mesi" mostra i mesi passati con **totale speso + grafico + saldo a fine mese**. Il saldo
   è continuo, quindi il **riporto** al mese successivo è automatico.
 - **Foto scontrini**: cancellate dopo ~90 giorni (`pulisciVecchie`); totale e grafico restano.
+- **Ticket Edenred** (dal 27/12/2026): buoni pasto elettronici da **5 €** sulla carta di Flavio,
+  gestiti come **portafoglio separato** dai contanti. Colonna `ticket integer not null default 0`
+  su `movimenti`: entrata con `ticket>0` e `importo_cent=0` = **ricarica** (la registra solo
+  Flavio, `EMAIL_TICKET` in `costanti.js`); uscita con `ticket>0` = buoni usati per quella spesa.
+  `importo_cent` resta **sempre la sola parte in contanti** → il saldo cassa non cambia e le
+  versioni vecchie dell'app restano corrette. Spese del mese, grafico e archivio usano il
+  **totale** (contanti + ticket × 5 €). Massimo **8 ticket per pagamento** (D.M. 122/2017).
+  Se la colonna manca, l'app nasconde la parte ticket (`ticketAttivi()` in `dati.js`).
+  SQL da eseguire una volta nel SQL Editor di Supabase:
+  ```sql
+  alter table public.movimenti add column if not exists ticket integer not null default 0
+    check (ticket >= 0 and ticket <= 500);
+  ```
 - Stessa grafica (Tailwind/`src/index.css`, font condivisi `src/fonts.js`). Icona app: portafoglio.
 
 ---

@@ -24,7 +24,22 @@ function daRiga(r) {
     nota: r.nota,
     scontrino: r.scontrino_path,
     data: r.creato_il,
+    ticket: r.ticket ?? 0, // buoni Edenred (0 se la colonna non c'è ancora)
   }
+}
+
+// La colonna `ticket` va aggiunta a mano in Supabase (SQL in CLAUDE.md). Finché manca,
+// la parte "Ticket Edenred" dell'app resta nascosta e tutto il resto funziona come prima.
+let probeTicket = null
+export function ticketAttivi() {
+  if (!backendPronto) return Promise.resolve(true)
+  probeTicket ??= supabase
+    .from('movimenti')
+    .select('ticket')
+    .limit(1)
+    .then(({ error }) => !error)
+    .catch(() => false)
+  return probeTicket
 }
 
 export async function listaMovimenti() {
@@ -62,14 +77,17 @@ export async function aggiungi(mov, fotoFile) {
       .upload(scontrino_path, fotoFile, { contentType: fotoFile.type || 'image/jpeg' })
     if (eUp) throw eUp
   }
-  const { error } = await supabase.from('movimenti').insert({
+  const riga = {
     tipo: mov.tipo,
     importo_cent: mov.importoCent,
     categoria: mov.categoria ?? null,
     persona: mov.persona ?? null,
     nota: mov.nota ?? null,
     scontrino_path,
-  })
+  }
+  // il campo si manda solo se serve: così le spese normali si salvano anche senza la colonna
+  if (mov.ticket > 0) riga.ticket = mov.ticket
+  const { error } = await supabase.from('movimenti').insert(riga)
   if (error) throw error
 }
 
