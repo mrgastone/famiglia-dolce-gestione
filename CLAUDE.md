@@ -403,10 +403,14 @@ Stesso repo, **build multi-pagina** (`vite.config.js` → input `index.html` + `
   "Archivio mesi" mostra i mesi passati con **totale speso + grafico + saldo a fine mese**. Il saldo
   è continuo, quindi il **riporto** al mese successivo è automatico.
 - **Foto scontrini**: cancellate dopo ~90 giorni (`pulisciVecchie`); totale e grafico restano.
+- **Ricariche solo Flavio** (dal 27/12/2026): "Aggiungi soldi", "+ Ricarica" ticket ed eliminazione
+  delle ricariche li vede solo `EMAIL_RICARICHE` (`puoRicaricare()` in `costanti.js`); Natasha e
+  Lena vedono solo "Registra spesa" e possono eliminare solo le spese. Filtro di sola interfaccia:
+  la policy RLS `famiglia_tutto` permette ancora a ogni utente autenticato di scrivere tutto.
 - **Ticket Edenred** (dal 27/12/2026): buoni pasto elettronici da **5 €** sulla carta di Flavio,
   gestiti come **portafoglio separato** dai contanti. Colonna `ticket integer not null default 0`
   su `movimenti`: entrata con `ticket>0` e `importo_cent=0` = **ricarica** (la registra solo
-  Flavio, `EMAIL_TICKET` in `costanti.js`); uscita con `ticket>0` = buoni usati per quella spesa.
+  Flavio, `EMAIL_RICARICHE` in `costanti.js`); uscita con `ticket>0` = buoni usati per quella spesa.
   `importo_cent` resta **sempre la sola parte in contanti** → il saldo cassa non cambia e le
   versioni vecchie dell'app restano corrette. Spese del mese, grafico e archivio usano il
   **totale** (contanti + ticket × 5 €). Massimo **8 ticket per pagamento** (D.M. 122/2017).

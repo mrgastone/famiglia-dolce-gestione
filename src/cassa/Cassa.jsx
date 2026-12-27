@@ -22,7 +22,7 @@ import {
   categoriaById,
   nomeUtente,
   puoControllareScontrini,
-  puoCaricareTicket,
+  puoRicaricare,
   VALORE_TICKET_CENT,
   MAX_TICKET_PAGAMENTO,
   SOGLIA_TICKET_BASSI,
@@ -340,7 +340,7 @@ function importoMovimento(m) {
   return m.importoCent > 0 ? `${formattaEuro(m.importoCent)} + ${tk}` : tk
 }
 
-function RigaMovimento({ m, onScontrino, onElimina }) {
+function RigaMovimento({ m, onScontrino, onElimina, puoGestire }) {
   const entrata = m.tipo === 'entrata'
   const ricaricaTicket = entrata && (m.ticket || 0) > 0 && m.importoCent === 0
   const cat = !entrata ? categoriaById(m.categoria) : null
@@ -371,14 +371,19 @@ function RigaMovimento({ m, onScontrino, onElimina }) {
         {entrata ? '+' : '−'}
         {importoMovimento(m)}
       </span>
-      <button onClick={() => onElimina(m)} className="text-stone-300 hover:text-red-400 shrink-0 p-1" aria-label="Elimina">
-        <Trash2 size={16} />
-      </button>
+      {/* le ricariche (soldi e ticket) le può eliminare solo chi può ricaricare */}
+      {!entrata || puoGestire ? (
+        <button onClick={() => onElimina(m)} className="text-stone-300 hover:text-red-400 shrink-0 p-1" aria-label="Elimina">
+          <Trash2 size={16} />
+        </button>
+      ) : (
+        <span className="w-6 shrink-0" />
+      )}
     </li>
   )
 }
 
-function CardMeseArchivio({ r, onScontrino, onElimina }) {
+function CardMeseArchivio({ r, onScontrino, onElimina, puoGestire }) {
   return (
     <div className="rounded-3xl bg-white shadow-card p-5">
       <div className="flex items-baseline justify-between gap-2">
@@ -399,7 +404,7 @@ function CardMeseArchivio({ r, onScontrino, onElimina }) {
         </summary>
         <ul className="divide-y divide-stone-100 mt-1">
           {r.movimenti.map((m) => (
-            <RigaMovimento key={m.id} m={m} onScontrino={onScontrino} onElimina={onElimina} />
+            <RigaMovimento key={m.id} m={m} onScontrino={onScontrino} onElimina={onElimina} puoGestire={puoGestire} />
           ))}
         </ul>
       </details>
@@ -407,7 +412,7 @@ function CardMeseArchivio({ r, onScontrino, onElimina }) {
   )
 }
 
-function ArchivioOverlay({ mesi, onChiudi, onScontrino, onElimina }) {
+function ArchivioOverlay({ mesi, onChiudi, onScontrino, onElimina, puoGestire }) {
   return (
     <div className="fixed inset-0 z-30 bg-crema overflow-y-auto">
       <header className="safe-top sticky top-0 bg-crema/90 backdrop-blur border-b border-stone-200/60 z-10">
@@ -426,7 +431,7 @@ function ArchivioOverlay({ mesi, onChiudi, onScontrino, onElimina }) {
           </p>
         ) : (
           mesi.map((r) => (
-            <CardMeseArchivio key={r.mese} r={r} onScontrino={onScontrino} onElimina={onElimina} />
+            <CardMeseArchivio key={r.mese} r={r} onScontrino={onScontrino} onElimina={onElimina} puoGestire={puoGestire} />
           ))
         )}
       </div>
@@ -544,7 +549,8 @@ export default function Cassa() {
   const [controlloAperto, setControlloAperto] = useState(false)
   const [ticketOn, setTicketOn] = useState(false)
   const puoControllare = puoControllareScontrini(user?.email)
-  const puoTicket = puoCaricareTicket(user?.email)
+  // senza cloud (dati solo su questo dispositivo) non c'è login: tutto permesso
+  const puoGestire = !cloud || puoRicaricare(user?.email)
 
   useEffect(() => {
     ticketAttivi().then(setTicketOn)
@@ -724,7 +730,7 @@ export default function Cassa() {
                 <p className="text-stone-400 text-xs">Se paghi con la carta Edenred, indicalo quando registri la spesa.</p>
               )}
             </div>
-            {puoTicket ? (
+            {puoGestire ? (
               <button
                 onClick={() => setModale('ticket')}
                 className="shrink-0 rounded-2xl bg-salvia-tenue text-salvia-scuro font-bold text-sm px-3 py-2 active:scale-95 transition-transform"
@@ -735,14 +741,17 @@ export default function Cassa() {
           </div>
         ) : null}
 
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            onClick={() => setModale('aggiungi')}
-            className="rounded-3xl bg-salvia text-white shadow-card py-5 flex flex-col items-center gap-1 active:scale-95 transition-transform"
-          >
-            <Plus size={30} strokeWidth={2.5} />
-            <span className="font-bold text-lg">Aggiungi soldi</span>
-          </button>
+        {/* "Aggiungi soldi" solo per chi può ricaricare (EMAIL_RICARICHE); gli altri vedono solo la spesa */}
+        <div className={`grid gap-3 ${puoGestire ? 'grid-cols-2' : 'grid-cols-1'}`}>
+          {puoGestire ? (
+            <button
+              onClick={() => setModale('aggiungi')}
+              className="rounded-3xl bg-salvia text-white shadow-card py-5 flex flex-col items-center gap-1 active:scale-95 transition-transform"
+            >
+              <Plus size={30} strokeWidth={2.5} />
+              <span className="font-bold text-lg">Aggiungi soldi</span>
+            </button>
+          ) : null}
           <button
             onClick={() => setModale('spesa')}
             className="rounded-3xl bg-terracotta text-white shadow-card py-5 flex flex-col items-center gap-1 active:scale-95 transition-transform"
@@ -773,7 +782,7 @@ export default function Cassa() {
           ) : (
             <ul className="divide-y divide-stone-100">
               {movimentiMese.map((m) => (
-                <RigaMovimento key={m.id} m={m} onScontrino={apriScontrino} onElimina={rimuovi} />
+                <RigaMovimento key={m.id} m={m} onScontrino={apriScontrino} onElimina={rimuovi} puoGestire={puoGestire} />
               ))}
             </ul>
           )}
@@ -802,7 +811,7 @@ export default function Cassa() {
         </p>
       </main>
 
-      {modale === 'aggiungi' ? (
+      {modale === 'aggiungi' && puoGestire ? (
         <ModaleEntrata onChiudi={() => setModale(null)} onConferma={aggiungiEntrata} personaDefault={nomeLoggato} />
       ) : null}
       {modale === 'spesa' ? (
@@ -813,7 +822,7 @@ export default function Cassa() {
           ticketDisponibili={ticketOn ? ticketRimasti : null}
         />
       ) : null}
-      {modale === 'ticket' && puoTicket ? (
+      {modale === 'ticket' && puoGestire ? (
         <ModaleTicket onChiudi={() => setModale(null)} onConferma={caricaTicket} personaDefault={nomeLoggato} />
       ) : null}
       {archivioAperto ? (
@@ -822,6 +831,7 @@ export default function Cassa() {
           onChiudi={() => setArchivioAperto(false)}
           onScontrino={apriScontrino}
           onElimina={rimuovi}
+          puoGestire={puoGestire}
         />
       ) : null}
       {controlloAperto && puoControllare ? (

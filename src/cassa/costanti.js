@@ -18,12 +18,14 @@ export const VALORE_TICKET_CENT = 500 // 5 € a buono
 export const MAX_TICKET_PAGAMENTO = 8 // limite di legge per singolo pagamento (D.M. 122/2017)
 export const SOGLIA_TICKET_BASSI = 10 // sotto questa soglia si avvisa che stanno finendo
 
-// Chi può registrare le ricariche dei ticket (filtro di sola interfaccia, come sotto).
-export const EMAIL_TICKET = ['gastone@gmail.com']
+// Chi può RICARICARE: aggiungere soldi in cassa e caricare ticket Edenred (ed eliminare
+// queste ricariche). Gli altri vedono solo "Registra spesa".
+// NB: filtro di sola INTERFACCIA, come EMAIL_CONTROLLO qui sotto.
+export const EMAIL_RICARICHE = ['gastone@gmail.com']
 
-export function puoCaricareTicket(email) {
+export function puoRicaricare(email) {
   if (!email) return false
-  return EMAIL_TICKET.includes(email.toLowerCase())
+  return EMAIL_RICARICHE.includes(email.toLowerCase())
 }
 
 export function categoriaById(id) {
