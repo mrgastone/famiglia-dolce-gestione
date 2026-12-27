@@ -62,10 +62,11 @@ export function PopupAvvisi({ email, occupato }) {
           </div>
           <div className="flex-1 leading-tight min-w-0">
             <h3 id="titolo-avvisi-ai" className="font-display text-xl font-bold text-stone-800">
-              {lista.length === 1 ? 'Un piccolo suggerimento' : 'Qualche piccolo suggerimento'}
+              Il consiglio di oggi
             </h3>
-            <p className="text-stone-500 text-sm font-semibold mt-1 flex items-center gap-1.5">
-              <Bot size={15} className="shrink-0" /> Messaggio automatico dal controllo AI
+            <p className="text-stone-500 text-sm font-semibold mt-1 flex items-start gap-1.5">
+              <Bot size={15} className="shrink-0 mt-0.5" /> Messaggio automatico generato
+              dall&apos;intelligenza artificiale
             </p>
           </div>
           <button onClick={chiudi} className="text-stone-400 p-1 shrink-0" aria-label="Chiudi">
@@ -93,7 +94,7 @@ export function PopupAvvisi({ email, occupato }) {
             Ok, grazie!
           </button>
           <p className="text-stone-400 text-xs text-center mt-2">
-            Ogni suggerimento compare una volta la mattina e una volta la sera.
+            Al massimo un consiglio al giorno: compare la mattina e di nuovo la sera.
           </p>
         </div>
       </div>
@@ -122,7 +123,8 @@ export function PannelloAvvisi({ email }) {
   if (!altrui.length) return null
 
   const bozze = altrui.filter((a) => !a.attivo)
-  const inviati = altrui.filter((a) => a.attivo).reverse()
+  const inviati = altrui.filter((a) => a.attivo) // in ordine di arrivo: il primo non letto è il prossimo
+  const letti = inviati.filter((a) => a.letture.some((l) => l.email === a.per)).length
 
   async function esegui(id, fn) {
     setAttesa(id)
@@ -156,9 +158,10 @@ export function PannelloAvvisi({ email }) {
         <Sparkles size={20} className="text-salvia-scuro" /> Suggerimenti AI
       </h2>
       <p className="text-stone-400 text-xs mt-1 mb-3 leading-relaxed">
-        Li scrive Claude dopo ogni controllo della cassa. Arrivano solo quando premi «Invia» e
-        compaiono come pop-up una volta la mattina e una la sera, con la scritta «Messaggio
-        automatico dal controllo AI».
+        Li scrive Claude (consigli sull&apos;app, sulle colazioni e sulle novità dei controlli). Le
+        bozze arrivano solo quando premi «Invia». Al massimo un messaggio al giorno, in ordine,
+        come pop-up la mattina e di nuovo la sera, con la scritta «Messaggio automatico generato
+        dall&apos;intelligenza artificiale».
       </p>
 
       {bozze.length ? (
@@ -206,9 +209,9 @@ export function PannelloAvvisi({ email }) {
       ) : null}
 
       {inviati.length ? (
-        <details open={!bozze.length}>
+        <details>
           <summary className="cursor-pointer text-stone-500 font-semibold text-sm select-none">
-            Inviati ({inviati.length})
+            Inviati {inviati.length} · già visti {letti}
           </summary>
           <ul className="space-y-2 mt-2">
             {inviati.map((a) => (

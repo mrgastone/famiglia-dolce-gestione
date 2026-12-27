@@ -402,7 +402,14 @@ Stesso repo, **build multi-pagina** (`vite.config.js` → input `index.html` + `
 - **Archivio mesi** (`src/cassa/lib/riepilogo.js`): la home mostra il **mese in corso**; il tasto
   "Archivio mesi" mostra i mesi passati con **totale speso + grafico + saldo a fine mese**. Il saldo
   è continuo, quindi il **riporto** al mese successivo è automatico.
-- **Foto scontrini**: cancellate dopo ~90 giorni (`pulisciVecchie`); totale e grafico restano.
+- **Foto scontrini**: conservate **12 mesi** (dal 27/12/2026, prima 90 giorni; `GIORNI_FOTO` in
+  `dati.js`, poi `pulisciVecchie` le cancella; totale e grafico restano). Protette anche nel
+  database, così le versioni vecchie dell'app ancora in cache non possono cancellarle prima:
+  trigger `conserva_scontrino_12_mesi` su `movimenti` (impedisce di azzerare `scontrino_path`
+  di righe con meno di 365 giorni) + policy **restrictive** `scontrini_conserva_12_mesi` su
+  `storage.objects` (niente delete nel bucket `scontrini` per file con meno di 365 giorni).
+  Effetto collaterale voluto: se si elimina una spesa, la sua foto resta nello storage (prova).
+  Se si cambia la durata, aggiornare `GIORNI_FOTO` **e** i due `interval '365 days'`.
 - **Ricariche solo Flavio** (dal 27/12/2026): "Aggiungi soldi", "+ Ricarica" ticket ed eliminazione
   delle ricariche li vede solo `EMAIL_RICARICHE` (`puoRicaricare()` in `costanti.js`); Natasha e
   Lena vedono solo "Registra spesa" e possono eliminare solo le spese. **Bloccato anche nel
@@ -441,16 +448,20 @@ Stesso repo, **build multi-pagina** (`vite.config.js` → input `index.html` + `
     check (ticket >= 0 and ticket <= 500);
   ```
 - **Suggerimenti del controllo AI** (dal 27/12/2026, `src/cassa/avvisi.js` +
-  `components/AvvisiAI.jsx`): dopo ogni controllo della cassa Claude scrive le anomalie come
-  **suggerimenti gentili** nella tabella `avvisi`, sempre come **bozze** (`attivo = false`).
-  Flavio le vede nel riquadro "Suggerimenti AI" della Cassa e le approva con **Invia** (o
-  "Invia tutti"); solo allora la destinataria (`per_email`) le vede come **pop-up** con la
-  scritta fissa «Messaggio automatico dal controllo AI». Ogni suggerimento compare **una volta
-  la mattina (prima delle 15) e una la sera**, poi non torna più; la lettura si registra in
-  `avvisi_letture` e Flavio vede data e ora ("Mattina ✓ 28/12 09:10"). "Ritira" lo rimette in
+  `components/AvvisiAI.jsx`): Claude scrive per Natasha **consigli con educazione e stima**:
+  uso dell'app, colazioni (sempre coerenti con le regole di questo file), spesa, e le anomalie
+  **nuove** dei controlli (decisione di Flavio del 27/12/2026: gli sbagli precedenti non si
+  comunicano, «si parte da ora»). Tabella `avvisi`: `attivo = true` = inviato, `false` = bozza
+  che Flavio approva nel riquadro "Suggerimenti AI" (**Invia** / "Invia tutti"). La
+  destinataria (`per_email`) li vede come **pop-up** «Il consiglio di oggi» con la scritta fissa
+  «Messaggio automatico generato dall'intelligenza artificiale». **Al massimo UN messaggio al
+  giorno**, in ordine di `id`: compare **la mattina (prima delle 15) e di nuovo la sera**, poi il
+  giorno dopo si passa al successivo (`daMostrare` in `avvisi.js`). La lettura si registra in
+  `avvisi_letture` e Flavio vede data e ora ("Mattina ✓ 28/12 09:10"); "Ritira" lo rimette in
   bozza. Il pop-up aspetta se è aperto un modulo. I testi stanno **solo nel database** (mai nel
   repo, che è pubblico). Regole: tono gentile, prima ciò che va bene, nessuna accusa, un
-  consiglio pratico per ogni anomalia; niente su temi ancora da decidere con Flavio.
+  consiglio pratico per volta; niente su temi ancora da decidere con Flavio. 27/12/2026: 16
+  consigli attivi in coda (id 7–22, uno al giorno).
   Scadenza facoltativa `scade_il`. SQL eseguito il 27/12/2026 (testato: Natasha vede solo i
   suoi già inviati, non può crearli né modificarli; Lena non vede nulla):
   ```sql

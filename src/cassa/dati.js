@@ -9,7 +9,9 @@ import {
 } from './lib/storage.js'
 
 const BUCKET = 'scontrini'
-const GIORNI_FOTO = 90 // le foto si cancellano dopo ~3 mesi
+// le foto si cancellano dopo 12 mesi (dal 27/12/2026; prima erano 90 giorni). In Supabase una
+// regola impedisce comunque di cancellare foto più giovani di 365 giorni (vedi CLAUDE.md).
+const GIORNI_FOTO = 365
 
 export const cloud = backendPronto
 
@@ -141,7 +143,7 @@ export async function urlScontrini(movimenti) {
   return mappa
 }
 
-// Cancella le foto più vecchie di 3 mesi (mantiene il movimento, libera spazio).
+// Cancella le foto più vecchie di 12 mesi (mantiene il movimento, libera spazio).
 export async function pulisciVecchie() {
   if (!backendPronto) return
   const limite = new Date(Date.now() - GIORNI_FOTO * 86400000).toISOString()

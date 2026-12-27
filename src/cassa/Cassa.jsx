@@ -525,7 +525,7 @@ function ControlloScontriniOverlay({ movimenti, onChiudi, onIngrandisci }) {
           <p className="text-stone-400 text-sm">Carico le foto…</p>
         ) : conFoto.length === 0 ? (
           <p className="text-stone-400 text-sm rounded-3xl bg-white shadow-card p-5">
-            Nessuno scontrino da controllare. Le foto si cancellano da sole dopo circa 3 mesi.
+            Nessuno scontrino da controllare. Le foto si cancellano da sole dopo 12 mesi.
           </p>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -646,7 +646,7 @@ export default function Cassa() {
   async function apriScontrino(m) {
     const url = await urlScontrino(m)
     if (url) setScontrinoAperto({ url, mio: true })
-    else window.alert('Foto non disponibile (forse è stata cancellata dopo 3 mesi).')
+    else window.alert('Foto non disponibile (forse è stata cancellata dopo 12 mesi).')
   }
   function esporta() {
     const blob = new Blob([JSON.stringify({ esportato: new Date().toISOString(), movimenti }, null, 2)], {
@@ -810,7 +810,7 @@ export default function Cassa() {
 
         <p className="text-stone-400 text-xs text-center px-4 leading-relaxed">
           {cloud
-            ? 'Cassa condivisa: i dati e gli scontrini sono nel cloud (Supabase) e visibili a tutti gli utenti. Le foto si cancellano da sole dopo 3 mesi.'
+            ? 'Cassa condivisa: i dati e gli scontrini sono nel cloud (Supabase) e visibili a tutti gli utenti. Le foto si cancellano da sole dopo 12 mesi.'
             : 'I dati sono salvati solo su questo dispositivo. Usa “Esporta” per una copia.'}
         </p>
       </main>
