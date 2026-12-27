@@ -405,8 +405,28 @@ Stesso repo, **build multi-pagina** (`vite.config.js` → input `index.html` + `
 - **Foto scontrini**: cancellate dopo ~90 giorni (`pulisciVecchie`); totale e grafico restano.
 - **Ricariche solo Flavio** (dal 27/12/2026): "Aggiungi soldi", "+ Ricarica" ticket ed eliminazione
   delle ricariche li vede solo `EMAIL_RICARICHE` (`puoRicaricare()` in `costanti.js`); Natasha e
-  Lena vedono solo "Registra spesa" e possono eliminare solo le spese. Filtro di sola interfaccia:
-  la policy RLS `famiglia_tutto` permette ancora a ogni utente autenticato di scrivere tutto.
+  Lena vedono solo "Registra spesa" e possono eliminare solo le spese. **Bloccato anche nel
+  database** (27/12/2026): la vecchia policy `famiglia_tutto` è stata sostituita da quattro
+  policy RLS. Tutti leggono; inserire/modificare/eliminare righe `tipo='entrata'` (soldi e
+  ticket) è permesso solo a gastone@gmail.com; le `uscita` restano aperte a tutti gli autenticati.
+  Se cambia l'email di chi ricarica, aggiornare **sia** `EMAIL_RICARICHE` **sia** le policy:
+  ```sql
+  drop policy if exists "famiglia_tutto" on public.movimenti;
+  create policy "famiglia_legge" on public.movimenti for select to authenticated using (true);
+  create policy "famiglia_inserisce" on public.movimenti for insert to authenticated
+    with check (tipo = 'uscita' or lower(auth.jwt() ->> 'email') = 'gastone@gmail.com');
+  create policy "famiglia_modifica" on public.movimenti for update to authenticated
+    using (tipo = 'uscita' or lower(auth.jwt() ->> 'email') = 'gastone@gmail.com')
+    with check (tipo = 'uscita' or lower(auth.jwt() ->> 'email') = 'gastone@gmail.com');
+  create policy "famiglia_elimina" on public.movimenti for delete to authenticated
+    using (tipo = 'uscita' or lower(auth.jwt() ->> 'email') = 'gastone@gmail.com');
+  ```
+  (Il PDF `Famiglia-Dolce-Guida-Replica.pdf` riporta ancora la vecchia `famiglia_tutto`: vale questo.)
+- **Aggiornamento automatico delle app installate** (`src/lib/aggiornaApp.js`, chiamato nei due
+  `main.jsx`): quando l'app torna in primo piano (e ogni 30 min) cerca una nuova versione e,
+  quando il nuovo service worker prende il controllo, ricarica la pagina; se c'è un modulo in
+  compilazione aspetta il ritorno successivo. Serve perché su iOS "uscire e rientrare" non
+  ricarica l'app e restava la versione in cache.
 - **Ticket Edenred** (dal 27/12/2026): buoni pasto elettronici da **5 €** sulla carta di Flavio,
   gestiti come **portafoglio separato** dai contanti. Colonna `ticket integer not null default 0`
   su `movimenti`: entrata con `ticket>0` e `importo_cent=0` = **ricarica** (la registra solo
